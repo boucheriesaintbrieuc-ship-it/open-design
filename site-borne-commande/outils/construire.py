@@ -173,6 +173,7 @@ def pied():
       <h2>Le produit</h2>
       <ul role="list">
         <li><a href="index.html">La borne à 600 € HT</a></li>
+        <li><a href="menu-board-lumineux-restaurant.html">Menu board lumineux</a></li>
         <li><a href="demo-borne-de-commande.html">Démonstration jouable</a></li>
         <li><a href="commander.html">Commander</a></li>
         <li><a href="guide-borne-de-commande-restaurant.html">Guide d’achat</a></li>
@@ -1104,6 +1105,37 @@ CORPS_INDEX = """
   </div>
 </section>
 
+<section class="sec sec--alt" id="menu-board">
+  <div class="env">
+    <p class="surtitre">Pour aller avec</p>
+    <h2 style="font-size:var(--t-xl)">Le menu board lumineux</h2>
+
+    <div class="addition mt-2">
+      <div class="caisson-scene">
+        <div class="caisson" data-reveal role="img" aria-label="Caisson lumineux mural de 50 sur 70 centimètres, cadre aluminium, carte rétroéclairée">
+          <div class="caisson__dalle">
+            <p class="caisson__marque">Votre<br>enseigne<i>Votre ville</i></p>
+            <div class="caisson__lignes">
+              <p class="caisson__l"><span>Smash classique</span><i></i><b>6,90</b></p>
+              <p class="caisson__l"><span>Double smash</span><i></i><b>8,50</b></p>
+              <p class="caisson__l"><span>Tenders × 5</span><i></i><b>5,50</b></p>
+              <p class="caisson__l"><span>Frites maison</span><i></i><b>3,20</b></p>
+              <p class="caisson__l"><span>Boisson 33 cl</span><i></i><b>2,00</b></p>
+            </div>
+            <p class="caisson__pied">Commandez à la borne</p>
+          </div>
+        </div>
+      </div>
+      <div class="addition__texte">
+        <p class="prose">Un client qui entre ne lit pas un écran de 11 pouces depuis la porte. Il cherche ce que vous vendez et à quel prix, puis il décide s’il reste. Le caisson occupe ce premier coup d’œil, à hauteur de regard, avec une carte qui ne s’éteint pas.</p>
+        <p class="prose">Cadre aluminium de dix millimètres, face verre trempé, rétroéclairage LED, format 50 × 70 cm. Il se visse au mur au-dessus du comptoir en vingt minutes.</p>
+        <p><span class="montant" style="font-family:var(--f-titre);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-size:var(--t-lg)">54,92 € HT</span> <span class="note">65,90 € TTC · livraison offerte avec une borne</span></p>
+        <p class="mt-1"><a class="btn btn--secondaire" href="menu-board-lumineux-restaurant.html">La fiche du caisson</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec--alt" id="references">
   <div class="env">
     <p class="surtitre">Ils l’utilisent déjà</p>
@@ -1275,6 +1307,139 @@ CORPS_INDEX = CORPS_INDEX.replace("{DERNIERS_ARTICLES}", "".join(
 # ==========================================================================
 # 2. Commander : le configurateur, dernier écran avant Stripe.
 # ==========================================================================
+CORPS_CAISSON = """<section class="sec">
+  <div class="env">
+    <nav class="fil" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> <span>/</span> <b>Menu board lumineux</b></nav>
+    <p class="surtitre">Le complément de la borne</p>
+    <h1>Menu board lumineux pour restaurant</h1>
+    <p class="chapo">Un caisson LED de 50 × 70 cm, dix millimètres d’épaisseur, qui se visse au mur au-dessus du comptoir. Votre carte imprimée reste lisible à cinq mètres, à midi comme le soir.</p>
+
+    <div class="duo mt-2">
+      <div class="caisson-scene">
+        <div class="caisson" role="img" aria-label="Caisson lumineux mural de 50 sur 70 centimètres, cadre aluminium, carte rétroéclairée">
+          <div class="caisson__dalle">
+            <p class="caisson__marque">Votre<br>enseigne<i>Votre ville</i></p>
+            <div class="caisson__lignes">
+              <p class="caisson__l"><span>Smash classique</span><i></i><b>6,90</b></p>
+              <p class="caisson__l"><span>Double smash</span><i></i><b>8,50</b></p>
+              <p class="caisson__l"><span>Tenders × 5</span><i></i><b>5,50</b></p>
+              <p class="caisson__l"><span>Frites maison</span><i></i><b>3,20</b></p>
+              <p class="caisson__l"><span>Boisson 33 cl</span><i></i><b>2,00</b></p>
+            </div>
+            <p class="caisson__pied">Commandez à la borne</p>
+          </div>
+        </div>
+        <span class="caisson-cote caisson-cote--h" aria-hidden="true">70 cm</span>
+        <span class="caisson-cote caisson-cote--l" aria-hidden="true">50 cm</span>
+      </div>
+
+      <div class="achat carte">
+        <p class="surtitre">Caisson lumineux 50 × 70</p>
+        <p class="achat__prix">
+          <span class="montant prix">54,92 €</span>
+          <span class="ttc">HT, l’unité</span>
+        </p>
+        <p class="note" style="margin-top:.2rem">65,90 € TTC · + 6,90 € de livraison · <strong>offerte</strong> avec une borne</p>
+        <a class="btn btn--large" href="contact.html">Le commander avec ma borne</a>
+        <ul class="garanties mt-1" role="list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cadre aluminium, face verre trempé</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Rétroéclairage LED, 5 000 lumens</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Garantie 2 ans, pièces et main-d’œuvre</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Assistance par téléphone au <a data-tel href="tel:@@TEL@@">@@TEL_AFF@@</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note mt-1">Représentation dessinée du caisson, aux cotes réelles. Les photographies du produit seront ajoutées dès la réception du premier exemplaire.</p>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="env">
+    <p class="surtitre">Pourquoi les deux</p>
+    <h2 style="font-size:var(--t-xl)">La borne prend la commande, le caisson la fait lire</h2>
+    <div class="prose mt-2">
+      <p>Un client qui entre ne regarde pas un écran de 11 pouces depuis la porte. Il cherche d’abord ce que vous vendez et à quel prix, puis il décide s’il reste. C’est ce premier coup d’œil que le caisson occupe, à hauteur de regard, avec une carte qui ne s’éteint pas et que personne n’a besoin de toucher.</p>
+      <p>La borne prend le relais une fois qu’il a choisi. Les deux ne font pas le même travail : l’une fait entrer, l’autre fait commander. Beaucoup d’établissements achètent la seconde et gardent une ardoise effacée au chiffon pour la première.</p>
+      <h3 style="font-size:var(--t-md)">Ce qu’il remplace</h3>
+      <p>L’affiche scotchée à la vitrine qui gondole au bout de trois semaines, l’ardoise qu’il faut réécrire à chaque changement de prix, et le panneau non éclairé qu’on ne lit plus dès que le jour tombe. Une carte rétroéclairée se lit à la même distance à 12 h 30 et à 21 h.</p>
+      <h3 style="font-size:var(--t-md)">Ses limites, pour être clair</h3>
+      <p>C’est un caisson d’intérieur : il n’est pas étanche et n’a pas sa place sous la pluie ni en façade exposée. Le changement de carte est manuel, vous ouvrez le cadre et vous glissez une nouvelle affiche ; comptez une minute, mais il faut faire imprimer. Et l’éclairage est monochrome blanc, sans variation de couleur ni animation : si vous cherchez un écran qui change tout seul, c’est un autre produit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="env">
+    <p class="surtitre">La fiche</p>
+    <h2 style="font-size:var(--t-xl)">Caractéristiques techniques du caisson</h2>
+    <div class="cadre-defil mt-2">
+      <table class="specs">
+        <tbody>
+          <tr><th scope="row">Format d’affiche</th><td>50 × 70 cm, portrait ou paysage</td></tr>
+          <tr><th scope="row">Épaisseur</th><td>10 mm</td></tr>
+          <tr><th scope="row">Cadre</th><td class="txt">alliage d’aluminium, noir ou argent</td></tr>
+          <tr><th scope="row">Face</th><td class="txt">verre trempé</td></tr>
+          <tr><th scope="row">Éclairage</th><td>LED haute luminosité, 5 000 lumens</td></tr>
+          <tr><th scope="row">Réglage</th><td class="txt">luminosité manuelle</td></tr>
+          <tr><th scope="row">Alimentation</th><td>100 à 240 V, prise standard</td></tr>
+          <tr><th scope="row">Pose</th><td class="txt">fixation murale</td></tr>
+          <tr><th scope="row">Usage</th><td class="txt">intérieur uniquement</td></tr>
+          <tr><th scope="row">Température</th><td>−20 °C à 50 °C</td></tr>
+          <tr><th scope="row">Humidité</th><td>30 à 70 % HR</td></tr>
+          <tr><th scope="row">Poids du colis</th><td>environ 5,5 kg <span class="note">(estimé, à confirmer sur exemplaire)</span></td></tr>
+          <tr><th scope="row">Garantie</th><td>2 ans</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose mt-2">
+      <h3 style="font-size:var(--t-md)">Contenu du colis</h3>
+      <ul role="list" class="liste">
+        <li>Le caisson monté, cadre et face verre</li>
+        <li>Le bloc d’alimentation et le câble secteur</li>
+        <li>La visserie et les chevilles de fixation murale</li>
+      </ul>
+      <p class="note">L’affiche n’est pas fournie : vous faites imprimer la vôtre au format 50 × 70, sur papier photo ou film rétroéclairé. Un imprimeur de quartier le fait pour une dizaine d’euros.</p>
+
+      <h3 style="font-size:var(--t-md)">Pose et entretien</h3>
+      <p>Deux vis dans le mur, le caisson se pose dessus et se branche sur une prise standard. Comptez vingt minutes avec une perceuse. Pour changer l’affiche, le cadre s’ouvre sur ses quatre côtés par clips : pas d’outil, pas de démontage du caisson.</p>
+      <p>Nettoyage au chiffon microfibre sec. Pas de produit à base d’alcool sur le verre, qui attaque la sérigraphie du cadre à la longue.</p>
+
+      <h3 style="font-size:var(--t-md)">Conformité et sécurité</h3>
+      <p>Appareil électrique relié au secteur, destiné à un usage professionnel en intérieur. Ne pas l’installer dans une zone de projection d’eau ni au-dessus d’une source de chaleur directe. L’alimentation doit rester accessible.</p>
+      <p class="note">Fabricant, adresse postale et électronique, référence de lot, déclaration UE de conformité et notice en français : <strong>à compléter avant mise en vente</strong>. Ces informations sont obligatoires sur la fiche produit d’un appareil électrique vendu sous notre marque.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="env">
+    <p class="surtitre">Questions</p>
+    <h2 style="font-size:var(--t-xl)">Ce qu’on nous demande sur le caisson</h2>
+    <div class="mt-2" style="max-width:var(--mesure)">
+      <details><summary>Peut-on le poser dehors&nbsp;?</summary><p class="rep">Non. Il n’a pas d’indice de protection contre l’eau et son alimentation n’est pas prévue pour l’extérieur. Posé en façade sous un auvent, il prend l’humidité et l’alimentation lâche. Pour une devanture exposée, il faut un caisson étanche, que nous ne vendons pas.</p></details>
+      <details><summary>Combien consomme-t-il&nbsp;?</summary><p class="rep">L’ordre de grandeur d’un éclairage LED de cette taille, soit quelques dizaines de watts en continu. Nous donnerons la valeur mesurée dès que nous aurons l’exemplaire en main plutôt qu’un chiffre repris de la fiche fabricant.</p></details>
+      <details><summary>Qui imprime l’affiche&nbsp;?</summary><p class="rep">Vous, chez n’importe quel imprimeur. Le format est 50 × 70 cm. Demandez un papier rétroéclairé ou un papier photo mat de 200 g minimum : une feuille bureautique laisse voir les LED par transparence.</p></details>
+      <details><summary>Est-il livré avec la borne&nbsp;?</summary><p class="rep">Il part dans le même envoi si vous commandez les deux, et la livraison du caisson est alors offerte. Commandé seul, comptez 6,90 € de transport en France métropolitaine.</p></details>
+      <details><summary>Peut-on l’accrocher en paysage&nbsp;?</summary><p class="rep">Oui. Le cadre se fixe dans les deux sens, il suffit de percer en conséquence. En paysage il tient au-dessus d’une vitrine basse, en portrait il prend moins de mur et affiche plus de lignes.</p></details>
+      <details><summary>Y a-t-il un abonnement&nbsp;?</summary><p class="rep">Aucun, comme pour la borne. Vous payez le caisson une fois, il est à vous. Il n’y a ni logiciel ni connexion : c’est un cadre et des LED.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="env rappel carte">
+    <div>
+      <h2 style="font-size:var(--t-lg)">Et la borne&nbsp;?</h2>
+      <p class="note mt-1">Le caisson affiche la carte, la borne prend la commande. 600 € HT, sans abonnement, livraison offerte, garantie 2 ans.</p>
+    </div>
+    <a class="btn" href="index.html">Voir la borne de commande</a>
+  </div>
+</section>
+"""
+CORPS_CAISSON = CORPS_CAISSON.replace("@@TEL@@", TEL).replace("@@TEL_AFF@@", TEL_AFF)
+
+
 CORPS_COMMANDER = fil([("Accueil", "index.html"), ("Commander", None)]) + """
 <main id="contenu" class="env sec" style="padding-top:var(--pas)">
   <p class="surtitre">Commande</p>
@@ -1955,6 +2120,62 @@ ARTICLE = {
 # ==========================================================================
 # 7. Écriture
 # ==========================================================================
+CAISSON_LD = {
+    "@context": "https://schema.org", "@type": "Product",
+    "@id": f"{DOMAINE}/menu-board-lumineux-restaurant.html#caisson",
+    "name": "Menu board lumineux 50 × 70 cm pour restaurant",
+    "description": ("Caisson lumineux mural pour afficher la carte d'un restaurant. Format d'affiche "
+                    "50 × 70 cm, dix millimètres d'épaisseur, cadre en alliage d'aluminium et face "
+                    "en verre trempé. Rétroéclairage LED haute luminosité, luminosité réglable à la "
+                    "main, alimentation 100 à 240 volts. Usage intérieur, fixation murale en portrait "
+                    "ou en paysage. Livré monté avec son alimentation et sa visserie ; l'affiche n'est "
+                    "pas fournie."),
+    "category": "Caisson lumineux publicitaire",
+    "brand": {"@type": "Brand", "name": MARQUE},
+    "isAccessoryOrSparePartFor": {"@id": f"{DOMAINE}/#borne"},
+    "offers": {
+        "@type": "Offer",
+        "price": "54.92", "priceCurrency": "EUR",
+        "valueAddedTaxIncluded": False,
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "url": f"{DOMAINE}/menu-board-lumineux-restaurant.html",
+        "priceValidUntil": "2027-12-31",
+        "seller": {"@id": f"{DOMAINE}/#organisation"},
+        "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {"@type": "MonetaryAmount", "value": "6.90", "currency": "EUR"},
+            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"},
+            "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"},
+                "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY"}
+            }
+        },
+        "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "FR",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 14,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnShippingFees"
+        }
+    }
+}
+
+FAQ_CAISSON = faq([
+ ("Le menu board lumineux peut-il être posé à l'extérieur ?",
+  "Non. Ce caisson n'a pas d'indice de protection contre l'eau et son alimentation n'est pas prévue pour l'extérieur. Il est destiné à un usage intérieur, fixé au mur."),
+ ("Quel format d'affiche faut-il imprimer ?",
+  "Le format est 50 par 70 centimètres. Un papier rétroéclairé ou un papier photo mat de 200 grammes minimum convient ; une feuille bureautique laisse voir les LED par transparence."),
+ ("Le caisson lumineux est-il livré avec la borne de commande ?",
+  "Oui s'il est commandé en même temps, dans le même envoi, et sa livraison est alors offerte. Commandé seul, le transport coûte 6,90 euros TTC en France métropolitaine."),
+ ("Peut-on l'accrocher en paysage ?",
+  "Oui. Le cadre se fixe dans les deux sens. En paysage il tient au-dessus d'une vitrine basse, en portrait il prend moins de mur et affiche plus de lignes."),
+ ("Y a-t-il un abonnement pour le menu board ?",
+  "Aucun. Le caisson est payé une fois et il vous appartient. Il n'y a ni logiciel ni connexion : c'est un cadre et des LED."),
+])
+
 FICHIERS = []
 
 FICHIERS.append(page(
@@ -1964,7 +2185,8 @@ FICHIERS.append(page(
     CORPS_INDEX, ld=[ORG, PRODUIT, FAQ_INDEX],
     style_page=_lire("assets/scene3d.css") + "\n" + _lire("assets/demo-borne.css")
                 + "\n" + _lire("assets/etapes3d.css")
-                + "\n" + _lire("assets/visite360.css"),
+                + "\n" + _lire("assets/visite360.css")
+                + "\n" + _lire("assets/caisson.css"),
     script_page=_lire("assets/scene3d.js") + "\n" + _lire("assets/demo-borne.js")
                 + "\n" + _lire("assets/etapes3d.js")
                 + "\n" + _lire("assets/visite360.js")))
@@ -1990,6 +2212,13 @@ FICHIERS.append(page(
     CORPS_COMMANDER,
     style_page=_lire("assets/borne-builder.css"),
     script_page=_lire("assets/borne-builder.js")))
+
+FICHIERS.append(page(
+    "menu-board-lumineux-restaurant.html",
+    "Menu board lumineux restaurant 50 × 70, 54,92 € HT | " + MARQUE,
+    "Caisson lumineux LED mural pour afficher la carte de votre restaurant : 50 × 70 cm, 10 mm, cadre aluminium, verre trempé. 54,92 € HT, livraison offerte avec une borne.",
+    CORPS_CAISSON, ld=[CAISSON_LD, FAQ_CAISSON],
+    style_page=_lire("assets/caisson.css")))
 
 FICHIERS.append(page(
     "merci.html", "Commande enregistrée | " + MARQUE,

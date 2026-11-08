@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu board lumineux restaurant 50 × 70, 54,92 € HT | O’Borne</title>
+<meta name="description" content="Caisson lumineux LED mural pour afficher la carte de votre restaurant : 50 × 70 cm, 10 mm, cadre aluminium, verre trempé. 54,92 € HT, livraison offerte avec une borne.">
+<link rel="canonical" href="https://borne-restaurants.fr/menu-board-lumineux-restaurant.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="O’Borne">
+<meta property="og:title" content="Menu board lumineux restaurant 50 × 70, 54,92 € HT | O’Borne">
+<meta property="og:description" content="Caisson lumineux LED mural pour afficher la carte de votre restaurant : 50 × 70 cm, 10 mm, cadre aluminium, verre trempé. 54,92 € HT, livraison offerte avec une borne.">
+<meta property="og:url" content="https://borne-restaurants.fr/menu-board-lumineux-restaurant.html">
+<meta property="og:image" content="https://borne-restaurants.fr/img/og-borne-commande-restaurant.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#0B0F17">
+<script>document.documentElement.className+=" js"</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%230B0E14'/><rect x='7' y='4' width='10' height='12' rx='1.5' fill='%235B86FF'/><rect x='11' y='16' width='2' height='3' fill='%23fff'/><rect x='6' y='19' width='12' height='2' rx='1' fill='%23fff'/></svg>">
+<style>
+/* =========================================================================
+   O'Borne — feuille de style unique du site
+
+   DIRECTION : l'enseigne, pas la plaquette logiciel.
+
+   Le site vendait une console professionnelle : gris bleuté, bleu d'action,
+   filets d'un pixel. Propre et interchangeable. Or ce qu'on vend n'est pas
+   un logiciel de gestion, c'est le meuble qui accueille le client d'un
+   fast-food. Le site reprend donc la langue visuelle de la borne elle-même,
+   relevée sur les planches menu d'un restaurant qui tourne :
+
+   1. DEUX UNIVERS DE COULEUR. L'orange porte le salé chaud et toutes les
+      actions. Le violet porte le reste. Les deux posés sur un noir chaud,
+      jamais sur du gris bleu.
+   2. L'ÉTIQUETTE KRAFT DÉCHIRÉE pour les titres de section et les prix,
+      découpée au masque CSS. C'est ce qui remplace la pastille arrondie
+      générique qu'on trouve sur tous les sites SaaS.
+   3. LE CHEVRON des barquettes de frites, en bande fine sous l'en-tête et
+      entre les sections.
+
+   Ce qui survit de l'ancien système : le ticket. Une borne imprime un reçu,
+   et c'est le bon contenant pour les chiffres qui engagent. Il reste papier
+   blanc sur la page sombre.
+
+   Règle de couleur : l'orange est l'action, le violet est le second plan,
+   le kraft est l'étiquette, le papier est le chiffre. Une teinte qui ne
+   tient pas dans cette phrase n'entre pas.
+   ========================================================================= */
+
+@layer reset, tokens, base, layout, composants, pages, utilitaires;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+  fieldset { border: 0; min-width: 0; }
+  ul[role="list"], ol[role="list"] { list-style: none; }
+  img, svg, video { display: block; max-width: 100%; height: auto; }
+  input, button, select, textarea { font: inherit; color: inherit; }
+  a { color: inherit; }
+  table { border-collapse: collapse; width: 100%; }
+}
+
+@layer tokens {
+  :root {
+    /* ---- Surfaces ----
+       Le site est sombre. La profondeur se lit donc par empilement : plus
+       une surface est proche du visiteur, plus elle est claire. L'encre
+       reste le niveau le plus bas, réservé au produit et aux barres. */
+    --encre:     #0C0810;   /* le plus profond : scène, bandeau, barre mobile */   /* le plus profond : scène 3D, bandeau, barre mobile */
+    --encre-2:   #1C1526;   /* panneau surélevé posé sur l'encre */   /* panneau surélevé posé sur l'encre */
+    --encre-3:   #2B2138;   /* filet sur fond encre */   /* filet et séparation sur fond encre */
+    --console:   #16101D;   /* la page : noir chaud, jamais gris bleu */   /* la page */
+    --console-2: #1C1526;   /* bandes alternées */   /* bandes alternées, fonds de panneau */
+    --carte:     #241B30;   /* carte : un cran au-dessus de la page */   /* carte : un cran au-dessus de la page */
+    --trait:     #352841;
+    --trait-f:   #4A3A5A98;  /* filet appuyé : bord de tableau, séparateur fort */
+
+    /* ---- Texte ---- */
+    --texte:     #F7F2FA;   /* 17,0:1 sur la page */   /* titres et texte courant — 15,8:1 sur la page */
+    --gris:      #CFC4DF;   /* 11,3:1 */   /* texte secondaire — 8,3:1 */
+    --gris-clair:#AFA2C0;   /* 7,8:1, tient à 12 px */   /* texte tertiaire — 6,2:1, tient à 12 px */
+    --sur-encre: #F2EBF7;
+    --sur-encre-2:#BFB2CF;
+
+    /* ---- Action ---- */
+    --action:    #F2901B;   /* l'orange du salé chaud — 7,8:1 sur la page */   /* boutons, liens, focus */
+    --action-f:  #FFB457;   /* survol */
+    --action-pale:#33230C;  /* fond de pastille, surlignage */
+    --action-vif:#FFB457;
+
+    /* ---- Signalisation ---- */
+    --lampe:     #B9A2E8;   /* le violet : second univers, données à surveiller */   /* l'ambre du passe : motif ticket, donnée à surveiller */
+    --lampe-vif: #CDBBF2;
+    --lampe-pale:#2A1E47;
+    --valide:    #37C98A;   /* confirmation, réassurance */
+    --valide-clair:#5FE0A8;
+    --attente:   #FF8E72;   /* erreur, refus */
+
+    /* ---- Le kraft : l'étiquette des planches menu ---- */
+    --kraft:     #E8DCC4;
+    --kraft-f:   #3A2E1C;
+
+    /* ---- Fontes ----
+       Aucune webfont : une police en CDN transfère l'IP du visiteur hors UE.
+       Le caractère vient donc du traitement — chasse serrée sur les titres,
+       capitales espacées sur les étiquettes, chiffres tabulaires partout.
+       Chaque pile est éprouvée sur son DERNIER repli, pas sur le premier. */
+    --f-titre:   "Helvetica Neue", "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+    --f-ui:      "Helvetica Neue", "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+    --f-etiq:    "Arial Narrow", "Helvetica Neue Condensed", "Liberation Sans Narrow", "Segoe UI", system-ui, sans-serif;
+    --f-prose:   "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --f-data:    ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+    /* ---- Échelle typographique ----
+       Écarts volontairement larges entre niveaux : une gradation timide
+       donne une page plate, et le titre doit porter seul. */
+    --t-xs:  .75rem;
+    --t-sm:  clamp(.8125rem, .79rem + .12vw, .875rem);
+    --t-md:  clamp(1rem, .96rem + .2vw, 1.0625rem);
+    --t-lg:  clamp(1.125rem, 1.02rem + .5vw, 1.375rem);
+    --t-xl:  clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+    --t-2xl: clamp(2.4rem, 1.4rem + 4.4vw, 4.75rem);
+
+    --pas:     clamp(.9rem, .65rem + 1.1vw, 1.35rem);
+    --gout:    clamp(1.25rem, .9rem + 1.7vw, 2.25rem);
+    --section: clamp(3.25rem, 2rem + 5vw, 6rem);
+    --max:     1220px;
+    --mesure:  66ch;
+    --r:       10px;
+    --r-s:     6px;
+    --r-l:     18px;
+    --duree:   180ms;
+    --courbe:  cubic-bezier(.2,.7,.3,1);
+    --ombre:   0 1px 2px rgb(0 0 0 / .40), 0 6px 18px -8px rgb(0 0 0 / .55);
+    --ombre-f: 0 2px 6px rgb(0 0 0 / .45), 0 22px 48px -18px rgb(0 0 0 / .75);
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+  body {
+    background: var(--console); color: var(--texte);
+    font-family: var(--f-ui); font-size: var(--t-md); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--f-titre); font-weight: 800; line-height: 1.02;
+    letter-spacing: -.04em; text-wrap: balance;
+  }
+  /* Les titres d'affiche passent en capitales, comme les noms de produits
+     sur la borne. Pas ceux du corps d'article : trois lignes de capitales
+     dans un texte long se lisent deux fois moins vite, et le site s'adresse
+     à des restaurateurs qui viennent chercher une réponse, pas une enseigne. */
+  h1, .sec > .env > h2, .sec > .env > * > h2 { text-transform: uppercase; }
+  /* Un titre d'affiche en capitales se lit par blocs. Au-delà d'une
+     vingtaine de signes par ligne l'oeil perd la ligne suivante, et sur un
+     écran large le titre s'étire en bandeau publicitaire. */
+  h1 { max-width: 22ch; }
+  h3 { letter-spacing: -.03em; font-weight: 750; }
+  h4 { letter-spacing: -.02em; font-weight: 750; }
+  p { text-wrap: pretty; }
+  strong, b { font-weight: 650; }
+  a { color: var(--action); text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  a:hover { color: var(--action-f); }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--action); outline-offset: 2px; border-radius: 3px;
+  }
+  ::selection { background: var(--action); color: #fff; }
+
+  /* Tout nombre du site est tabulaire. Des prix qui dansent d'une ligne à
+     l'autre suffisent à faire douter du sérieux d'une page de tarifs. */
+  .prix, .montant, .chiffres, .tbl td, .tbl th, time, output,
+  input[type="number"], .art-meta { font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer layout {
+  .env { width: min(100% - var(--gout) * 2, var(--max)); margin-inline: auto; }
+  .env-etroite { width: min(100% - var(--gout) * 2, 46rem); margin-inline: auto; }
+  .sec { padding-block: var(--section); }
+  .sec--alt { background: var(--console-2); border-block: 1px solid var(--trait); }
+
+  /* Un enfant de grille se dimensionne par défaut sur son contenu le plus
+     large : sans min-width, un tableau à défilement élargit la page entière. */
+  .grille > *, .duo > *, .trio > * { min-width: 0; }
+  .duo  { display: grid; gap: var(--gout); }
+  .trio { display: grid; gap: var(--gout); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  @media (min-width: 48rem) { .duo { grid-template-columns: 1fr 1fr; } }
+
+  .saut { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .saut:focus {
+    width: auto; height: auto; clip-path: none; left: 1rem; top: 1rem; z-index: 99;
+    background: var(--encre); color: #fff; padding: .7rem 1rem; border-radius: var(--r-s);
+  }
+}
+
+@layer composants {
+
+  /* ================= Bandeau d'annonce =================
+     Au-dessus de l'en-tête, sur fond encre. Il porte le seul argument qui
+     décide : le prix, l'absence d'abonnement, le port offert. */
+  .bandeau {
+    background: var(--encre); color: var(--sur-encre);
+    font-size: var(--t-sm); line-height: 1.3;
+  }
+  .bandeau__int {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: .5rem 1.1rem; min-height: 40px; padding-block: .5rem; text-align: center;
+  }
+  .bandeau b { color: #fff; font-weight: 650; }
+  .bandeau__int > span + span { border-left: 1px solid #2A3345; padding-left: 1.1rem; }
+  @media (max-width: 48rem) { .bandeau__int > span + span { border-left: 0; padding-left: 0; } }
+  .bandeau em {
+    font-style: normal; color: var(--lampe-vif);
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .12em;
+    font-size: var(--t-xs); font-weight: 700;
+  }
+  .bandeau a { color: var(--action-vif); }
+  .bandeau a:hover { color: #fff; }
+
+  /* ================= En-tête ================= */
+  .tete {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--console);   /* repli si color-mix n’est pas connu */
+    background: color-mix(in srgb, var(--console) 86%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid var(--trait);
+  }
+  .tete__int { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
+  /* Le logotype se lit comme une enseigne : capitales serrées, le O’
+     détaché en orange. Le reste du nom reste blanc pour que la marque
+     tienne aussi en petit, dans un favicon ou un pied de page. */
+  .marque {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: var(--f-titre); font-weight: 800; letter-spacing: -.035em;
+    text-transform: uppercase; font-size: 1.2rem;
+    color: var(--texte); text-decoration: none;
+  }
+  .marque i { font-style: normal; color: var(--action); }
+  .marque svg { width: 24px; height: 24px; color: var(--action); }
+  .nav { margin-left: auto; display: flex; align-items: center; gap: clamp(.5rem, .2rem + 1vw, 1.3rem); }
+
+  /* :not(.btn) est indispensable : sans lui cette règle repeint le bouton
+     « Commander » en gris sur fond bleu, illisible. */
+  .nav a:not(.btn) {
+    font-size: var(--t-sm); font-weight: 550; color: var(--gris); text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 36px; padding-inline: .15rem;
+    position: relative;
+  }
+  .nav a:not(.btn):hover { color: var(--texte); }
+  .nav a:not(.btn)[aria-current="page"] { color: var(--texte); font-weight: 650; }
+  .nav a:not(.btn)[aria-current="page"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; background: var(--action);
+  }
+  @media (max-width: 54rem) { .nav a:not(.btn).nav__secondaire { display: none; } }
+
+  /* ================= Boutons ================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    background: var(--action); color: #1A1016; text-decoration: none;
+    font-family: var(--f-etiq); text-transform: uppercase;
+    font-weight: 700; font-size: var(--t-sm); letter-spacing: .06em;
+    padding: .72rem 1.15rem; min-height: 44px; border: 1px solid var(--action);
+    border-radius: var(--r-s); cursor: pointer;
+    box-shadow: 0 1px 2px rgb(11 14 20 / .14), inset 0 1px 0 rgb(255 255 255 / .16);
+    transition: background var(--duree) var(--courbe), transform var(--duree) var(--courbe),
+                box-shadow var(--duree) var(--courbe);
+  }
+  .btn:hover { background: var(--action-f); border-color: var(--action-f); color: #1A1016; transform: translateY(-1px); box-shadow: var(--ombre-f); }
+  .btn:active { transform: translateY(0); }
+  .btn[disabled] { background: var(--encre-3); border-color: var(--trait); color: var(--gris-clair); cursor: not-allowed; box-shadow: none; transform: none; }
+  .btn--secondaire {
+    background: var(--carte); color: var(--texte); border-color: var(--trait-f);
+    box-shadow: var(--ombre);
+  }
+  .btn--secondaire:hover { background: var(--carte); color: var(--action); border-color: var(--action); }
+  .btn--large { font-size: var(--t-md); padding: .95rem 1.5rem; min-height: 52px; width: 100%; }
+  .btn--petit { padding: .5rem .85rem; min-height: 38px; font-size: var(--t-sm); }
+
+  /* ================= Micro-typographie ================= */
+
+  /* L'étiquette : la voix des tableaux de menu. Condensée, capitales,
+     espacée, précédée d'un tiret qui l'ancre dans la colonne. */
+  /* L'étiquette kraft déchirée, relevée sur les planches menu. Le bord
+     irrégulier est une vraie découpe au masque : deux rangées de disques
+     mangées en haut et en bas, donc elle tient sur n'importe quel fond.
+     C'est ce qui remplace la pastille arrondie des sites SaaS. */
+  .surtitre {
+    display: inline-block; background: var(--kraft); color: var(--kraft-f);
+    font-family: var(--f-etiq); text-transform: uppercase;
+    letter-spacing: .12em; font-size: var(--t-xs); font-weight: 700;
+    padding: .4em 1em; transform: rotate(-1.1deg);
+    -webkit-mask:
+      linear-gradient(#000 0 0) center / 100% calc(100% - 7px) no-repeat,
+      radial-gradient(circle at 50% 100%, #000 2.6px, #0000 3px) top / 9px 4px repeat-x,
+      radial-gradient(circle at 50% 0, #000 2.6px, #0000 3px) bottom / 9px 4px repeat-x;
+    mask:
+      linear-gradient(#000 0 0) center / 100% calc(100% - 7px) no-repeat,
+      radial-gradient(circle at 50% 100%, #000 2.6px, #0000 3px) top / 9px 4px repeat-x,
+      radial-gradient(circle at 50% 0, #000 2.6px, #0000 3px) bottom / 9px 4px repeat-x;
+  }
+  .surtitre + h1, .surtitre + h2 { margin-top: .7rem; }
+  /* En <legend>, l'etiquette garde son rembourrage : le masque de
+     bord dechire mord 7 px en haut et en bas, donc un texte colle au
+     bord se fait rogner ses accents. */
+  legend.surtitre { float: left; margin-bottom: .75rem; }
+  legend.surtitre + * { clear: both; }
+
+  /* Le chevron des barquettes de frites : bande de séparation entre les
+     sections, à la place du filet d'un pixel. */
+  .chevron-bande {
+    display: block; height: 9px; opacity: .5;
+    background: repeating-linear-gradient(115deg,
+      var(--texte) 0 7px, transparent 7px 14px);
+  }
+  .chapo {
+    font-size: var(--t-lg); line-height: 1.45; color: var(--gris);
+    max-width: 46ch; margin-top: .9rem; letter-spacing: -.011em;
+  }
+  .prose { max-width: var(--mesure); }
+  .prose > * + * { margin-top: .85em; }
+  .prose h3, .prose h4 { margin-top: 1.6em; }
+  .prix, .montant { font-family: var(--f-data); letter-spacing: -.02em; }
+  .note { font-size: var(--t-sm); color: var(--gris); }
+
+  /* Pastille d'information, posée dans une ligne de texte. */
+  .pastille {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .1em;
+    font-size: var(--t-xs); font-weight: 700;
+    background: var(--lampe-pale); color: var(--lampe-vif);
+    padding: .2rem .5rem; border-radius: 3px; white-space: nowrap;
+  }
+
+  /* ================= LE TICKET — signature =================
+     Un reçu détaché d'un rouleau. Le bord inférieur est réellement découpé
+     au masque, donc il fonctionne sur n'importe quel fond. Le masque mange
+     bordure et ombre : le ticket se détache par le contraste de surface, ce
+     qui est la raison pour laquelle il est posé sur l'encre. */
+  .ticket {
+    --dent: 11px;
+    background: var(--carte); color: var(--texte);
+    padding: var(--pas) var(--pas) calc(var(--pas) + var(--dent));
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--dent)) no-repeat,
+      radial-gradient(circle at 50% 100%, #0000 calc(var(--dent) / 2 - .5px), #000 calc(var(--dent) / 2))
+        bottom / var(--dent) var(--dent) repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--dent)) no-repeat,
+      radial-gradient(circle at 50% 100%, #0000 calc(var(--dent) / 2 - .5px), #000 calc(var(--dent) / 2))
+        bottom / var(--dent) var(--dent) repeat-x;
+  }
+  /* La ligne de déchirement : pointillés, comme la perforation du rouleau. */
+  .ticket__fil { border: 0; border-top: 1px dashed var(--trait-f); margin-block: var(--pas); }
+  .ticket__ligne {
+    display: flex; align-items: baseline; gap: .6rem;
+    font-family: var(--f-data); font-size: var(--t-sm);
+  }
+  .ticket__ligne + .ticket__ligne { margin-top: .4rem; }
+  .ticket__ligne span:first-child { color: var(--gris); }
+  .ticket__ligne span:first-child::after {
+    content: ""; flex: 1; border-bottom: 1px dotted var(--trait-f);
+    margin: 0 .35rem; transform: translateY(-.22em);
+  }
+  .ticket__ligne { justify-content: space-between; }
+
+  /* ================= Panneau produit (fond encre) ================= */
+  .panneau {
+    background: var(--encre); color: var(--sur-encre);
+    border-radius: var(--r-l); padding: var(--gout);
+    background-image:
+      radial-gradient(120% 85% at 18% 0%, rgb(27 77 245 / .22), transparent 62%),
+      radial-gradient(90% 70% at 100% 100%, rgb(255 176 32 / .10), transparent 60%);
+  }
+  .panneau h2, .panneau h3 { color: #fff; }
+  .panneau a { color: var(--action-vif); }
+
+  /* ================= Le produit dessiné ================= */
+  .borne { width: 100%; max-width: 15rem; height: auto; margin-inline: auto; }
+  .scene { display: grid; place-items: center; }
+
+  /* ================= Cartes et blocs ================= */
+  .carte {
+    background: var(--carte); border: 1px solid var(--trait);
+    border-radius: var(--r); padding: var(--pas);
+    box-shadow: var(--ombre);
+  }
+
+  /* ================= Les références =================
+     Une vignette par enseigne. Le monogramme remplace un logo : huit logos
+     récupérés à des tailles et des fonds différents feraient une rangée
+     bancale, alors qu'une lettre posée dans la couleur de son univers tient
+     la grille. L'étiquette au-dessus dit ce qu'est l'enseigne : sans elle,
+     un visiteur lit huit clients là où il y a sept enseignes à nous. */
+  .refs {
+    display: grid; gap: var(--gout);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .refs li { display: grid; }
+  /* L'étiquette est collée sur la carte, pas posée au-dessus : au-dessus,
+     la seule carte qui en porte une descend d'une rangée et casse
+     l'alignement des sept autres. */
+  .refs .pastille { position: absolute; top: -.55rem; left: .9rem; z-index: 1; }
+  .ref {
+    position: relative;
+    display: flex; align-items: center; gap: .8rem;
+    padding: .9rem 1rem; border-radius: var(--r);
+    background: var(--carte); border: 1px solid var(--trait);
+    text-decoration: none; color: var(--texte);
+    transition: border-color var(--duree) var(--courbe),
+                background var(--duree) var(--courbe),
+                transform var(--duree) var(--courbe);
+  }
+  .ref:hover {
+    border-color: var(--action); background: var(--encre-2);
+    color: var(--texte); transform: translateY(-2px);
+  }
+  .ref__sig {
+    flex: none; display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 13px;
+    font-family: var(--f-titre); font-weight: 800; font-size: 1.05rem;
+    letter-spacing: -.03em;
+  }
+  .ref__sig[data-u="or"]     { background: var(--action-pale); color: var(--action-f); }
+  .ref__sig[data-u="violet"] { background: var(--lampe-pale);  color: var(--lampe-vif); }
+  .ref__txt b     { display: block; font-weight: 700; letter-spacing: -.015em; }
+  .ref__txt small { display: block; font-size: var(--t-xs); color: var(--gris); margin-top: .12rem; }
+  .ref__url {
+    display: block; margin-top: .2rem; font-family: var(--f-data);
+    font-size: var(--t-xs); color: var(--gris-clair);
+  }
+
+  code {
+    font-family: var(--f-data); font-size: .9em;
+    background: var(--encre-2); color: var(--texte);
+    padding: .1em .4em; border-radius: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  /* La fiche technique comme matériau graphique : ce public compare des
+     spécifications, donc les specs sont traitées comme un tableau de données
+     et pas comme une liste à puces. */
+  .encadre-cle {
+    background: var(--carte); border: 1px solid var(--trait);
+    border-radius: var(--r); overflow: hidden; box-shadow: var(--ombre);
+  }
+  .encadre-cle > h2 {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .14em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris);
+    padding: .75rem var(--pas); border-bottom: 1px solid var(--trait);
+    background: var(--console-2);
+  }
+  .encadre-cle dl { display: grid; }
+  .encadre-cle dl > div {
+    display: grid; grid-template-columns: 11rem 1fr; gap: .3rem 1rem;
+    padding: .62rem var(--pas); border-top: 1px solid var(--trait);
+    font-size: var(--t-sm);
+  }
+  .encadre-cle dl > div:first-child { border-top: 0; }
+  .encadre-cle dl > div:nth-child(even) { background: color-mix(in srgb, var(--console-2) 55%, transparent); }
+  .encadre-cle dt {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .09em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris); padding-top: .12em;
+  }
+  .encadre-cle dd { font-weight: 550; }
+  @media (max-width: 34rem) { .encadre-cle dl > div { grid-template-columns: 1fr; } }
+
+  /* ================= Tableaux ================= */
+  .cadre-defil { overflow-x: auto; border: 1px solid var(--trait); border-radius: var(--r); background: var(--carte); box-shadow: var(--ombre); }
+  .tbl { font-size: var(--t-sm); min-width: 34rem; }
+  .tbl caption { text-align: left; padding: .8rem var(--pas); color: var(--gris); font-size: var(--t-sm); border-bottom: 1px solid var(--trait); }
+  .tbl th, .tbl td { padding: .68rem var(--pas); text-align: left; border-top: 1px solid var(--trait); vertical-align: top; }
+  .tbl thead th {
+    border-top: 0; background: var(--console-2); color: var(--gris);
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .1em;
+    font-size: var(--t-xs); font-weight: 700; white-space: nowrap;
+  }
+  .tbl tbody tr:hover { background: color-mix(in srgb, var(--action-pale) 55%, transparent); }
+  .tbl td.oui, .tbl td.inclus { color: var(--valide); font-weight: 650; }
+  .tbl td.non, .tbl td.exclus { color: var(--attente); font-weight: 650; }
+  .tbl td.d, .tbl td.chiffres { font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ================= Listes de garanties ================= */
+  .garanties { display: grid; gap: .5rem; }
+  .garanties li { display: grid; grid-template-columns: 1.1rem 1fr; gap: .6rem; align-items: start; font-size: var(--t-sm); }
+  .garanties svg { width: 1.1rem; height: 1.1rem; color: var(--valide); margin-top: .18em; }
+  .panneau .garanties svg { color: var(--valide-clair); }
+
+  /* ================= Accordéon ================= */
+  details {
+    background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r);
+    padding: 0 var(--pas); box-shadow: var(--ombre);
+  }
+  details + details { margin-top: .6rem; }
+  details[open] { border-color: var(--trait-f); }
+  summary {
+    cursor: pointer; font-weight: 650; padding: .9rem 0; list-style: none;
+    display: flex; align-items: center; gap: .8rem; min-height: 48px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; margin-left: auto; flex: none; width: .62rem; height: .62rem;
+    border-right: 2px solid var(--gris); border-bottom: 2px solid var(--gris);
+    transform: rotate(45deg) translateY(-.12rem);
+    transition: transform var(--duree) var(--courbe);
+  }
+  details[open] summary::after { transform: rotate(225deg) translateY(-.12rem); }
+  .rep { padding-bottom: 1rem; color: var(--gris); max-width: var(--mesure); }
+
+  /* ================= Formulaires ================= */
+  .champ { display: grid; gap: .35rem; }
+  .champ > span, .champ > label {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .1em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris);
+  }
+  .champ input, .champ textarea, .champ select, input[type="text"], input[type="email"], input[type="tel"], textarea {
+    background: var(--carte); border: 1px solid var(--trait-f); border-radius: var(--r-s);
+    padding: .68rem .8rem; min-height: 46px; width: 100%;
+    transition: border-color var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe);
+  }
+  .champ input:focus, .champ textarea:focus, textarea:focus {
+    border-color: var(--action); box-shadow: 0 0 0 3px var(--action-pale); outline: none;
+  }
+  .champ textarea { min-height: 7rem; resize: vertical; }
+
+  .option {
+    display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: start;
+    background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r);
+    padding: var(--pas); cursor: pointer;
+    transition: border-color var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe);
+  }
+  .option:hover { border-color: var(--trait-f); }
+  .option:has(input:checked) { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+  .option input { width: 24px; height: 24px; accent-color: var(--action); margin-top: .1rem; }
+  .titre-opt { display: block; font-weight: 650; }
+  .desc-opt { display: block; font-size: var(--t-sm); color: var(--gris); margin-top: .2rem; }
+  .option > .prix { font-family: var(--f-data); font-weight: 650; white-space: nowrap; }
+
+  .compteur {
+    display: inline-flex; align-items: center; background: var(--carte);
+    border: 1px solid var(--trait-f); border-radius: var(--r-s); overflow: hidden;
+  }
+  .compteur button {
+    width: 46px; height: 46px; background: transparent; border: 0; cursor: pointer;
+    font-size: 1.25rem; color: var(--texte); line-height: 1;
+  }
+  .compteur button:hover { background: var(--console-2); color: var(--action); }
+  .compteur output {
+    min-width: 3rem; text-align: center; font-family: var(--f-data); font-weight: 650;
+    border-inline: 1px solid var(--trait); align-self: stretch; display: grid; place-items: center;
+  }
+
+  /* ================= Barre collante mobile ================= */
+  .barre-mobile {
+    position: fixed; inset: auto 0 0 0; z-index: 45;
+    display: none; align-items: center; gap: .8rem;
+    background: var(--encre); color: #fff;
+    padding: .65rem var(--gout) calc(.65rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--encre-3);
+  }
+  .barre-mobile .prix { font-family: var(--f-data); font-weight: 700; }
+  .barre-mobile .btn { margin-left: auto; width: auto; }
+  @media (max-width: 48rem) { .barre-mobile { display: flex; } body { padding-bottom: 4.5rem; } }
+
+  /* Sous 48 rem la barre collante porte déjà le prix et le bouton. Garder
+     un second « Commander » dans l'en-tête ne double pas la conversion, il
+     pousse la barre hors de l'écran : à 390 px la page débordait de 20 px
+     et le bouton sortait par la droite. */
+  @media (max-width: 48rem) {
+    .nav > .btn { display: none; }
+    .nav { gap: clamp(.6rem, .2rem + 2vw, 1.1rem); }
+  }
+
+  /* ================= Fil d'Ariane ================= */
+  .fil { padding-block: 1.1rem .2rem; font-size: var(--t-sm); }
+  .fil ol { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; color: var(--gris); }
+  .fil li + li::before { content: "/"; margin-right: .4rem; color: var(--trait-f); }
+  .fil a { color: var(--gris); text-decoration: none; }
+  .fil a:hover { color: var(--action); }
+  .fil [aria-current="page"] { color: var(--texte); font-weight: 600; }
+
+  /* ================= Pied ================= */
+  .pied {
+    background: var(--encre); color: var(--sur-encre-2);
+    padding-block: var(--section) var(--pas); margin-top: var(--section);
+    font-size: var(--t-sm);
+  }
+  .pied .cols {
+    display: grid; gap: var(--gout);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .pied h2 {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .14em;
+    font-size: var(--t-xs); font-weight: 700; color: #fff; margin-bottom: .9rem;
+  }
+  .pied ul { display: grid; gap: .5rem; }
+  .pied a { color: var(--sur-encre-2); text-decoration: none; }
+  .pied a:hover { color: #fff; text-decoration: underline; }
+  .pied__bas {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between;
+    margin-top: var(--section); padding-top: var(--pas);
+    border-top: 1px solid var(--encre-3); color: var(--sur-encre-2); font-size: var(--t-xs);
+  }
+}
+
+@layer pages {
+
+  /* ================= Accueil : le hero =================
+     Le texte d'abord, le produit ensuite, dans les deux sens de lecture.
+     Le produit vit sur l'encre, parce qu'un écran ne se montre pas sur du
+     gris clair. */
+  .vitrine {
+    display: grid; gap: var(--gout);
+    padding-block: clamp(2rem, 1rem + 4vw, 4rem) var(--section);
+    align-items: start;
+  }
+  .vitrine__objet { order: 2; }
+  .argument { order: 1; }
+  @media (min-width: 62rem) {
+    .vitrine { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: calc(var(--gout) * 1.4); }
+    .vitrine__objet { position: sticky; top: 7rem; }
+  }
+
+  .argument h1 {
+    font-size: var(--t-2xl); margin-top: 1rem;
+    letter-spacing: -.045em; max-width: 20ch;
+  }
+
+  /* Le panneau produit : photo sur l'encre, ticket de prix détaché dessous. */
+  .vitrine__objet {
+    background: var(--encre); border-radius: var(--r-l); padding: var(--pas);
+    background-image:
+      radial-gradient(130% 80% at 15% 0%, rgb(27 77 245 / .26), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgb(255 176 32 / .12), transparent 58%);
+    box-shadow: var(--ombre-f);
+  }
+  .vitrine__objet .photo {
+    background: transparent; border: 0; border-radius: var(--r); overflow: hidden; margin: 0;
+  }
+  .vitrine__objet .photo img { border-radius: var(--r); }
+
+  /* La carte d'achat devient le ticket. Le masque mange bordure et rayon :
+     on les retire pour éviter un bord coupé net en haut. */
+  .achat {
+    --dent: 11px;
+    border: 0; border-radius: 0; box-shadow: none;
+    margin-top: var(--pas);
+    padding: var(--pas) var(--pas) calc(var(--pas) + var(--dent));
+    background: var(--carte);
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--dent)) no-repeat,
+      radial-gradient(circle at 50% 100%, #0000 calc(var(--dent) / 2 - .5px), #000 calc(var(--dent) / 2))
+        bottom / var(--dent) var(--dent) repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--dent)) no-repeat,
+      radial-gradient(circle at 50% 100%, #0000 calc(var(--dent) / 2 - .5px), #000 calc(var(--dent) / 2))
+        bottom / var(--dent) var(--dent) repeat-x;
+  }
+  .achat__prix { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .6rem; margin-top: .55rem; }
+  .achat__prix .montant {
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 3.4rem); font-weight: 700;
+    letter-spacing: -.045em; line-height: 1;
+  }
+  .achat__prix .ttc { font-size: var(--t-sm); color: var(--gris); }
+  .achat .btn { margin-top: var(--pas); }
+  .achat .garanties { padding-top: var(--pas); margin-top: var(--pas); border-top: 1px dashed var(--trait-f); }
+
+  /* ================= Trois points en panneaux ================= */
+  .points { display: grid; gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: var(--r); overflow: hidden; }
+  @media (min-width: 48rem) { .points { grid-template-columns: repeat(3, 1fr); } }
+  .points > div { background: var(--carte); padding: var(--pas); }
+  .points h3 { font-size: var(--t-lg); }
+  .points p { margin-top: .5rem; font-size: var(--t-sm); color: var(--gris); }
+
+  /* ================= Bandeau d'avantages ================= */
+  .avantages {
+    display: grid; gap: 1px; background: var(--trait);
+    border: 1px solid var(--trait); border-radius: var(--r); overflow: hidden;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+  .avantages > div { background: var(--carte); padding: var(--pas); }
+  .avantages b {
+    display: block; font-family: var(--f-data); font-size: var(--t-lg);
+    font-weight: 700; letter-spacing: -.03em; color: var(--texte);
+  }
+  .avantages span { display: block; margin-top: .3rem; font-size: var(--t-sm); color: var(--gris); }
+
+  /* ================= Déroulé vertical ================= */
+  .deroule-v { counter-reset: d; display: grid; }
+  .deroule-v li {
+    counter-increment: d; display: grid; grid-template-columns: 2.6rem 1fr;
+    gap: .2rem .9rem; padding: var(--pas) 0; border-top: 1px solid var(--trait);
+  }
+  .deroule-v li::before {
+    content: counter(d, decimal-leading-zero); grid-row: 1 / span 2;
+    font-family: var(--f-data); font-weight: 700; font-size: var(--t-sm);
+    color: var(--action); padding-top: .18em;
+  }
+  .deroule-v b { grid-column: 2; font-weight: 650; }
+  .deroule-v span { grid-column: 2; display: block; font-size: var(--t-sm); color: var(--gris); margin-top: .2rem; }
+
+  .deroule { counter-reset: d; display: grid; }
+  .deroule li {
+    counter-increment: d; display: grid; grid-template-columns: 2.4rem 1fr;
+    gap: .9rem; padding: var(--pas) 0; border-top: 1px solid var(--trait);
+  }
+  .deroule li::before {
+    content: counter(d, decimal-leading-zero);
+    font-family: var(--f-data); font-weight: 700; color: var(--action); font-size: var(--t-sm);
+  }
+  .deroule b { display: block; font-weight: 650; }
+  .deroule span { display: block; font-size: var(--t-sm); color: var(--gris); margin-top: .2rem; }
+
+  /* ================= Récit ================= */
+  .recit { background: var(--encre); color: var(--sur-encre); padding-block: var(--section); }
+  .recit h2 { color: #fff; font-size: var(--t-xl); }
+  .recit .prose { font-family: var(--f-prose); font-size: 1.0625rem; line-height: 1.68; color: var(--sur-encre); }
+  .recit .prose p + p { margin-top: .9em; }
+  .recit a { color: var(--action-vif); }
+  .recit strong { color: #fff; }
+
+  /* Les trois chiffres qui ferment le récit. Filet ambre en tête, parce que
+     ce sont des preuves et pas des actions : le bleu reste réservé aux
+     choses sur lesquelles on clique. */
+  .recit .chiffres {
+    display: grid; gap: var(--gout); margin-top: var(--gout);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .recit .chiffres > div { border-top: 2px solid var(--lampe-vif); padding-top: .85rem; }
+  .recit .chiffres b {
+    display: block; font-family: var(--f-titre); font-variant-numeric: tabular-nums;
+    font-size: clamp(1.8rem, 1.2rem + 1.7vw, 2.5rem); font-weight: 700;
+    color: #fff; letter-spacing: -.04em; line-height: 1.05;
+  }
+  .recit .chiffres span {
+    display: block; margin-top: .45rem; font-family: var(--f-ui);
+    font-size: var(--t-sm); line-height: 1.5; color: var(--sur-encre-2);
+  }
+
+  /* ================= Vidéo ================= */
+  .video { position: relative; border-radius: var(--r-l); overflow: hidden; background: var(--encre); box-shadow: var(--ombre-f); }
+  .video video { width: 100%; height: auto; display: block; }
+  .video__play {
+    position: absolute; inset: 0; display: grid; place-content: center; gap: .7rem;
+    justify-items: center; background: rgb(11 14 20 / .34); border: 0; cursor: pointer;
+    color: #fff; font-weight: 650; font-size: var(--t-sm);
+  }
+  .video__play svg { width: 54px; height: 54px; background: var(--action); border-radius: 50%; padding: 12px; color: #fff; }
+  .video__play:hover svg { background: var(--action-f); }
+  .video figcaption { padding: .7rem var(--pas); font-size: var(--t-xs); color: var(--sur-encre-2); }
+
+  /* ================= Configurateur ================= */
+  .config { display: grid; gap: var(--gout); align-items: start; }
+  @media (min-width: 62rem) { .config { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); } }
+  .config__recap { position: sticky; top: 7rem; }
+  .config__recap .carte { padding: var(--pas); }
+  .recap__lignes { display: grid; gap: .45rem; margin-top: var(--pas); font-size: var(--t-sm); font-family: var(--f-data); }
+  .recap__lignes > div { display: flex; justify-content: space-between; gap: .8rem; }
+  .recap__total {
+    display: flex; justify-content: space-between; align-items: baseline; gap: .8rem;
+    margin-top: var(--pas); padding-top: var(--pas); border-top: 1px dashed var(--trait-f);
+    font-weight: 650;
+  }
+  .recap__total .prix { font-size: var(--t-xl); font-weight: 700; letter-spacing: -.04em; }
+
+  /* ================= Confirmation ================= */
+  .confirme { text-align: center; padding-block: var(--section); }
+  .confirme h1 { font-size: var(--t-xl); margin-top: var(--pas); }
+  /* Ici la pastille n'est pas une étiquette mais la grande coche de
+     confirmation : on écrase le composant en ligne. */
+  .confirme .pastille {
+    width: 4.5rem; height: 4.5rem; margin: 0 auto var(--pas); padding: 0;
+    border-radius: 50%; background: var(--valide); color: #fff;
+    display: grid; place-items: center;
+  }
+  .confirme .pastille svg { width: 2.2rem; height: 2.2rem; }
+
+  /* ================= Rappel produit ================= */
+  .rappel {
+    background: var(--encre); color: var(--sur-encre); border-radius: var(--r-l);
+    padding: var(--gout); display: grid; gap: var(--pas); align-items: center;
+    background-image: radial-gradient(110% 90% at 85% 0%, rgb(27 77 245 / .24), transparent 60%);
+  }
+  @media (min-width: 48rem) { .rappel { grid-template-columns: 1fr auto; } }
+  .rappel h2 { color: #fff; font-size: var(--t-xl); }
+  .rappel p { color: var(--sur-encre-2); margin-top: .5rem; font-size: var(--t-sm); }
+  .rappel .btn { white-space: nowrap; }
+
+  /* ================= Comparatif ================= */
+  .compare .secours { color: var(--gris); font-size: var(--t-sm); }
+
+  /* ================= Lecteur de récitation ================= */
+  .ecoute {
+    display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+    background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r);
+    padding: .75rem var(--pas); box-shadow: var(--ombre);
+  }
+  .ecoute__titre {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .12em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris);
+  }
+  .ecoute__btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--console-2); border: 1px solid var(--trait-f); border-radius: var(--r-s);
+    padding: .45rem .8rem; min-height: 40px; cursor: pointer; font-size: var(--t-sm); font-weight: 600;
+  }
+  .ecoute__btn:hover { border-color: var(--action); color: var(--action); }
+  .ecoute__btn svg { width: 20px; height: 20px; }
+
+  /* ================= Blog ================= */
+  .blog-tete { padding-block: var(--section) var(--gout); }
+  .blog-tete h1 { font-size: var(--t-2xl); letter-spacing: -.045em; max-width: 24ch; }
+  .blog-grille {
+    display: grid; gap: var(--gout);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  /* La carte est un <article> qui contient le lien, pas un lien. Le titre
+     porte donc un calque transparent sur toute la carte : la surface entière
+     devient cliquable sans imbriquer de lien dans un lien, et le titre reste
+     la cible annoncée aux lecteurs d'écran. */
+  .blog-carte {
+    position: relative; display: flex; flex-direction: column; gap: .55rem;
+    background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r);
+    padding: var(--pas); box-shadow: var(--ombre);
+    transition: transform var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe), border-color var(--duree) var(--courbe);
+  }
+  .blog-carte:hover { transform: translateY(-2px); box-shadow: var(--ombre-f); border-color: var(--trait-f); }
+  .blog-carte h2, .blog-carte h3 { font-size: var(--t-lg); }
+  .blog-carte h2 a, .blog-carte h3 a { color: var(--texte); text-decoration: none; }
+  .blog-carte h2 a::after, .blog-carte h3 a::after { content: ""; position: absolute; inset: 0; }
+  .blog-carte:hover h2 a, .blog-carte:hover h3 a { color: var(--action); }
+  .blog-carte h2 a:focus-visible, .blog-carte h3 a:focus-visible { outline-offset: 4px; }
+  .blog-carte > p { font-size: var(--t-sm); color: var(--gris); }
+  .blog-carte .meta {
+    margin-top: auto; padding-top: .3rem;
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .1em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris-clair);
+  }
+  .blog-carte .txt { font-size: var(--t-sm); color: var(--gris); }
+  .blog-carte .liens { margin-top: auto; font-size: var(--t-sm); color: var(--action); font-weight: 650; }
+
+  /* ================= Article ================= */
+  /* L'article n'est enveloppé dans aucun conteneur : il porte lui-même sa
+     largeur et ses gouttières. Sans cette règle, le texte colle au bord. */
+  .article {
+    width: min(100% - var(--gout) * 2, 46rem); margin-inline: auto;
+    padding-block: var(--pas) var(--section);
+  }
+  .article h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem); letter-spacing: -.045em; max-width: 26ch; }
+  .art-meta {
+    display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: var(--pas);
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .1em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris-clair);
+  }
+  .art-resume {
+    margin-top: var(--gout); padding: var(--pas) var(--pas) var(--pas) calc(var(--pas) + 3px);
+    background: var(--carte); border: 1px solid var(--trait);
+    border-left: 3px solid var(--action); border-radius: var(--r-s);
+    font-size: var(--t-md); color: var(--texte); box-shadow: var(--ombre);
+  }
+  .art-corps { margin-top: var(--gout); max-width: var(--mesure); font-family: var(--f-prose); font-size: 1.09rem; line-height: 1.7; }
+  .art-corps > * + * { margin-top: 1em; }
+  .art-corps h2 {
+    font-family: var(--f-titre); font-size: var(--t-xl); margin-top: 2.2em;
+    padding-top: .9em; border-top: 1px solid var(--trait);
+  }
+  .art-corps h3 { font-family: var(--f-titre); font-size: var(--t-lg); margin-top: 1.8em; }
+  .art-corps ul, .art-corps ol { padding-left: 1.3em; display: grid; gap: .4em; }
+  .art-corps blockquote {
+    border-left: 3px solid var(--lampe); padding-left: var(--pas);
+    color: var(--gris); font-style: italic;
+  }
+  .art-corps .tbl, .art-corps .cadre-defil { font-family: var(--f-ui); }
+  .art-offre {
+    margin-top: var(--section); background: var(--encre); color: var(--sur-encre);
+    border-radius: var(--r-l); padding: var(--gout);
+    background-image: radial-gradient(110% 90% at 88% 0%, rgb(27 77 245 / .24), transparent 60%);
+  }
+  .art-offre h2 { color: #fff; font-size: var(--t-xl); }
+  .art-offre p { color: var(--sur-encre-2); margin-top: .6rem; }
+  .art-offre .prix { color: #fff; font-weight: 700; }
+  .art-offre .btn { margin-top: var(--pas); }
+  .art-offre .garanties { margin-top: var(--pas); }
+  .art-voisins { margin-top: var(--section); }
+  .art-voisins h2 {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .14em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris); margin-bottom: var(--pas);
+  }
+
+  /* ================= Photos produit ================= */
+  .photo {
+    background: var(--console-2); border: 1px solid var(--trait);
+    border-radius: var(--r); overflow: hidden;
+  }
+  .photo img { width: 100%; height: auto; }
+  .photo figcaption { padding: .55rem var(--pas); font-size: var(--t-xs); color: var(--gris); border-top: 1px solid var(--trait); background: var(--carte); }
+  .galerie { display: grid; gap: var(--pas); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+
+  /* ================= Solutions (configurateur) ================= */
+  .solutions { display: grid; gap: var(--pas); }
+  @media (min-width: 46rem) { .solutions { grid-template-columns: 1fr 1fr; } }
+
+  /* ================= Erreur et avertissement ================= */
+  .erreur {
+    background: #FDECEA; border: 1px solid #F0B4AC; color: #8A2412;
+    border-radius: var(--r-s); padding: .7rem 1rem; font-size: var(--t-sm);
+  }
+  .avf {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .1em;
+    font-size: var(--t-xs); font-weight: 700;
+    background: var(--lampe-pale); color: var(--lampe);
+    padding: .1rem .4rem; border-radius: 3px; white-space: nowrap;
+  }
+}
+
+@layer utilitaires {
+  .mt-1 { margin-top: var(--pas); }
+  .mt-2 { margin-top: var(--gout); }
+  .centre { text-align: center; }
+  .mesure { max-width: var(--mesure); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Révélation au défilement : le seul mouvement de la page.
+     L'état masqué n'existe que sous html.js, posée par un script en tête de
+     document. Sans JavaScript la classe est absente et tout reste visible ;
+     avec prefers-reduced-motion, site.js la retire. */
+  [data-reveal] { opacity: 1; }
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 20px, -60px) rotateX(6deg);
+  }
+  html.js [data-reveal][data-vu] {
+    opacity: 1; transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+    transition: opacity 560ms var(--courbe), transform 620ms var(--courbe);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js [data-reveal] { opacity: 1; transform: none; }
+  }
+}
+
+/* =========================================================================
+   Ajouts du hero SaaS. Déclarés après les couches pour rester lisibles :
+   ces deux blocs n'existent que sur la page d'accueil.
+   ========================================================================= */
+@layer pages {
+
+  /* Deux appels à l'action côte à côte : construire, ou voir d'abord. */
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .actions .btn { flex: 0 1 auto; }
+  @media (max-width: 26rem) { .actions .btn { flex: 1 1 100%; } }
+
+  /* La bande de chiffres : quatre faits, en mono, séparés au filet.
+     Elle remplace la rangée d'icônes décoratives qu'on met par réflexe. */
+  .chiffres-cle {
+    display: grid; gap: 1px; background: var(--trait);
+    border: 1px solid var(--trait); border-radius: var(--r); overflow: hidden;
+    grid-template-columns: repeat(auto-fit, minmax(min(50% - 1px, 9.5rem), 1fr));
+  }
+  .chiffres-cle > div { background: var(--carte); padding: .85rem var(--pas); }
+  .chiffres-cle dt {
+    font-family: var(--f-etiq); text-transform: uppercase; letter-spacing: .11em;
+    font-size: var(--t-xs); font-weight: 700; color: var(--gris);
+  }
+  .chiffres-cle dd {
+    margin-top: .3rem; font-size: var(--t-lg); font-weight: 700;
+    letter-spacing: -.035em; line-height: 1.1;
+  }
+  .chiffres-cle dd span {
+    display: block; margin-top: .25rem; font-family: var(--f-ui);
+    font-size: var(--t-xs); font-weight: 400; letter-spacing: 0; color: var(--gris);
+  }
+}
+
+/* =========================================================================
+   Correction de chasse : la mono tient les données, pas les grands nombres.
+
+   En monospace, l'espace avant le symbole euro occupe une chasse pleine :
+   « 720 € » à 3,4 rem s'affiche avec un trou au milieu et paraît cassé.
+   La règle est donc : mono sous 1,25 rem (tableaux, lignes de ticket,
+   récapitulatif), grotesque à chiffres tabulaires au-dessus.
+   ========================================================================= */
+@layer pages {
+  .achat__prix .montant,
+  .chiffres-cle dd.chiffres,
+  .recap__total .prix,
+  .avantages b {
+    font-family: var(--f-titre);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.045em;
+  }
+
+  /* Les étiquettes de la bande de chiffres n'ont pas toutes une ligne :
+     on réserve la même hauteur pour que les nombres s'alignent. */
+  .chiffres-cle > div { display: grid; align-content: start; }
+  .chiffres-cle dt { min-height: 2.3em; }
+}
+
+@layer pages {
+  /* La barre collante affiche un grand nombre : même règle de chasse. */
+  .barre-mobile .prix { font-family: var(--f-titre); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+
+  /* Sur téléphone, le bandeau ne doit pas manger un quart de l'écran.
+     Les séparateurs et l'appel à l'action disparaissent : la barre collante
+     du bas porte déjà le même bouton. */
+  @media (max-width: 48rem) {
+    .bandeau__int { gap: .2rem .7rem; font-size: var(--t-xs); }
+    .bandeau__int > span:last-child { display: none; }
+  }
+}
+
+@layer pages {
+  /* Dans le récapitulatif, le libellé peut revenir à la ligne, jamais le
+     montant : « 600,00 » sur une ligne et « € » sur la suivante donne
+     l'impression d'un prix cassé juste avant de payer. */
+  .recap__lignes > div > :first-child { min-width: 0; }
+  .recap__lignes > div > :last-child { white-space: nowrap; flex: none; }
+  .recap__total > :last-child { white-space: nowrap; }
+}
+
+/* =========================================================================
+   AJUSTEMENTS DE LA SURFACE SOMBRE
+
+   Tout ce qui, dans les couches précédentes, supposait une page claire.
+   Déclaré en dernier dans les mêmes couches : à spécificité égale, c'est
+   cette version qui l'emporte, sans avoir à réécrire quarante règles.
+   ========================================================================= */
+@layer composants {
+
+  /* Le bandeau et la barre mobile sont le niveau le plus profond : ils
+     doivent se détacher de la page, qui est déjà sombre. */
+  .bandeau { border-bottom: 1px solid var(--encre-3); }
+  .barre-mobile { border-top: 1px solid var(--encre-3); }
+
+  /* Le bouton secondaire en verre, au lieu du bouton blanc. */
+  .btn--secondaire {
+    background: rgb(255 255 255 / .06); color: var(--texte);
+    border-color: var(--trait-f); backdrop-filter: blur(6px); box-shadow: none;
+  }
+  .btn--secondaire:hover {
+    background: rgb(255 255 255 / .12); color: #fff; border-color: var(--action);
+  }
+  .btn[disabled] { background: #1A2231; border-color: var(--trait); color: var(--gris-clair); }
+
+  /* LE TICKET RESTE DU PAPIER. C'est tout l'intérêt : un reçu blanc sur une
+     page sombre se voit de loin, et c'est bien un objet physique qu'on
+     représente. Il faut donc lui fixer ses couleurs, sans quoi il hérite du
+     texte clair de la page et devient illisible. */
+  .ticket { background: #FBFBFC; color: #0E1219; }
+  .ticket__fil { border-top-color: #C8CDD6; }
+  .ticket__ligne span:first-child { color: #5A6372; }
+  .ticket__ligne span:first-child::after { border-bottom-color: #C8CDD6; }
+
+  /* Champs de formulaire : un champ doit rester visiblement creusé. */
+  .champ input, .champ textarea, .champ select,
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    background: #0D131E; color: var(--texte);
+  }
+  .champ input::placeholder, textarea::placeholder { color: #6B7586; }
+
+  /* Les cartes gagnent un filet de lumière sur l'arête haute. C'est ce
+     détail qui distingue une interface sombre soignée d'un simple fond
+     noir : sans lui, les cartes paraissent découpées au cutter. */
+  .carte, .encadre-cle, details, .option, .cadre-defil, .blog-carte, .ecoute {
+    box-shadow: var(--ombre), inset 0 1px 0 rgb(255 255 255 / .05);
+  }
+
+  .erreur { background: #2A1310; border-color: #6B2A1C; color: #FFB4A1; }
+
+  .pied { border-top: 1px solid var(--encre-3); }
+}
+
+@layer pages {
+  /* La carte d'achat est un ticket : mêmes couleurs de papier. */
+  .achat { background: #FBFBFC; color: #0E1219; }
+  .achat .note, .achat__prix .ttc { color: #5A6372; }
+  .achat .garanties { border-top-color: #C8CDD6; }
+  .achat .garanties svg { color: #0A6B41; }
+  .achat .garanties a { color: #A3560A; }   /* 5,2:1 sur le papier */
+
+  /* Le récit se distingue de la page par sa lumière, plus par sa teinte. */
+  .recit {
+    background: var(--encre);
+    background-image:
+      radial-gradient(70% 60% at 18% 0%, rgb(91 134 255 / .16), transparent 62%),
+      radial-gradient(60% 50% at 92% 100%, rgb(255 176 32 / .09), transparent 60%);
+    border-block: 1px solid var(--encre-3);
+  }
+
+  .art-resume { background: var(--carte); color: var(--texte); }
+
+  /* Corps d'article sur fond sombre : on remonte le corps et l'interligne,
+     parce qu'un texte clair sur fond sombre paraît toujours plus maigre. */
+  .art-corps { color: #D6DDE7; font-size: 1.12rem; line-height: 1.78; }
+  .art-corps strong { color: #fff; }
+
+  /* La grande coche de confirmation : fond vif, signe sombre. */
+  .confirme .pastille { background: var(--valide); color: #04210F; }
+
+  .photo { background: var(--console-2); }
+  .vitrine__objet .photo { background: transparent; }
+}
+
+/* =========================================================================
+   Le bleu a deux emplois qui ne demandent pas la même valeur.
+
+   En lien sur fond sombre, il doit être clair pour se détacher de la page.
+   En fond de bouton sous un texte blanc, cette même valeur claire ne donne
+   que 3,3:1. Le bouton garde donc un bleu plus dense, et le lien le bleu
+   clair : un seul jeton ne peut pas satisfaire les deux mesures.
+   ========================================================================= */
+@layer composants {
+  .btn { background: var(--action); border-color: var(--action); }
+  .btn:hover { background: #1B4DF5; border-color: #1B4DF5; }
+  .btn--secondaire { background: rgb(255 255 255 / .06); border-color: var(--trait-f); }
+  .btn--secondaire:hover { background: rgb(255 255 255 / .12); border-color: var(--action); }
+  .btn[disabled] { background: #1A2231; border-color: var(--trait); }
+}
+@layer pages {
+  /* Le « livraison offerte » du ticket est sur papier blanc : il lui faut
+     le vert sombre, pas le vert vif réservé aux fonds sombres. */
+  .achat .note strong { color: #0A6B41; }
+}
+/* =========================================================================
+   LE CAISSON LUMINEUX — illustration
+
+   Pas de photographie. Les visuels du fournisseur portent sa marque et sa
+   mise en scène : les publier sous O'Borne serait au mieux trompeur sur
+   l'origine, au pire de la contrefaçon. Tant que le caisson n'a pas été
+   photographié en vrai, la page montre une représentation dessinée en CSS,
+   annoncée comme telle sous l'image.
+
+   Ce qu'elle montre est exact : un cadre aluminium de dix millimètres, une
+   face verre, un rétroéclairage LED homogène, format 50 par 70 en portrait.
+   ========================================================================= */
+
+.caisson-scene {
+  position: relative;
+  display: grid; place-items: center;
+  padding: clamp(2rem, 1rem + 5vw, 4rem) var(--gout);
+  border-radius: var(--r);
+  background:
+    radial-gradient(58% 44% at 50% 30%, rgb(242 144 27 / .14), transparent 70%),
+    radial-gradient(60% 46% at 50% 100%, rgb(108 75 184 / .26), transparent 72%),
+    var(--encre);
+  border: 1px solid var(--trait);
+  overflow: hidden;
+}
+
+/* Le mur, suggéré par une lumière rasante : sans lui le caisson flotte. */
+.caisson-scene::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgb(255 255 255 / .04), transparent 46%);
+  pointer-events: none;
+}
+
+.caisson {
+  position: relative;
+  width: min(100%, 19rem);
+  aspect-ratio: 50 / 70;                 /* le format réel, 50 par 70 cm */
+  padding: 9px;                          /* le cadre, dix millimètres */
+  border-radius: 4px;
+  background: linear-gradient(145deg, #E9E5EE, #B8B2C4 52%, #8F8899);
+  box-shadow:
+    0 40px 70px -28px rgb(0 0 0 / .85),
+    0 0 0 1px rgb(255 255 255 / .1),
+    0 0 90px -10px rgb(242 144 27 / .3);
+}
+
+/* La dalle : le rétroéclairage est un dégradé large, pas un spot. Un
+   caisson LED correct n'a pas de point chaud au centre. */
+.caisson__dalle {
+  position: relative; height: 100%;
+  display: grid; align-content: space-between;
+  padding: 7% 8%;
+  /* La couleur de fond est declaree sous les degrades : un navigateur qui
+     ne rend pas le degrade garde un panneau creme, pas un trou transparent
+     sur lequel le texte sombre deviendrait illisible. */
+  background-color: #FFEFD8;
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / .1), transparent 70%),
+    linear-gradient(170deg, #FFF7EC, #FFEFD8 58%, #FFE4BE);
+  color: #1A1016;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), inset 0 2px 14px rgb(0 0 0 / .08);
+}
+
+.caisson__marque {
+  font-family: var(--f-titre); font-weight: 800; text-transform: uppercase;
+  letter-spacing: -.03em; line-height: .92; font-size: clamp(1.3rem, 7cqw, 1.9rem);
+}
+.caisson__marque i {
+  display: block; font-style: normal;
+  font-size: .36em; letter-spacing: .36em; color: #9A4A06;
+}
+
+.caisson__lignes { display: grid; gap: .5rem; text-align: left; }
+.caisson__l {
+  display: flex; align-items: baseline; gap: .5rem;
+  font-family: var(--f-etiq); text-transform: uppercase;
+  font-size: clamp(.62rem, 3.1cqw, .76rem); font-weight: 700; letter-spacing: .04em;
+}
+.caisson__l span:first-child { flex: none; }
+/* Les points de conduite : le trait qui relie le plat à son prix sur une
+   vraie carte. Un simple espacement ne guide pas l'oeil sur dix lignes. */
+.caisson__l i {
+  flex: 1; height: 0; border-bottom: 1px dotted rgb(26 16 22 / .38);
+  transform: translateY(-.18em);
+}
+.caisson__l b { flex: none; font-variant-numeric: tabular-nums; color: #9A4A06; }   /* 5,5:1 sur le papier */
+
+.caisson__pied {
+  font-family: var(--f-etiq); text-transform: uppercase;
+  letter-spacing: .18em; font-size: clamp(.55rem, 2.6cqw, .66rem);
+  font-weight: 700; color: #6E5F4C;   /* 5,4:1 */
+}
+
+/* La cote, posée le long du cadre : c'est la question que se pose un
+   restaurateur devant un mur, pas un détail décoratif. */
+/* Les cotes : un trait fin, pas une barre. Le pseudo-element doit garder
+   une epaisseur d'un pixel sur son axe, sinon flex l'etire et on obtient
+   deux pavés sombres à côté du caisson au lieu d'une ligne de cote. */
+.caisson-cote {
+  position: absolute; display: flex; align-items: center; gap: .45rem;
+  font-family: var(--f-data); font-size: var(--t-xs); color: var(--gris-clair);
+  white-space: nowrap; pointer-events: none;
+}
+.caisson-cote::before,
+.caisson-cote::after { content: ""; background: var(--trait-f); }
+.caisson-cote--l::before,
+.caisson-cote--l::after { flex: 1; height: 1px; min-width: 18px; }
+.caisson-cote--h {
+  right: clamp(.6rem, 3vw, 2.2rem); top: 50%;
+  flex-direction: column; transform: translateY(-50%);
+}
+.caisson-cote--h::before,
+.caisson-cote--h::after { width: 1px; height: clamp(1.4rem, 5vw, 3rem); }
+.caisson-cote--l {
+  left: 50%; bottom: clamp(.5rem, 2.4vw, 1.2rem);
+  transform: translateX(-50%); width: min(100%, 19rem);
+}
+
+@media (max-width: 34rem) { .caisson-cote--h { display: none; } }
+
+/* ---- Le bloc d'accueil ------------------------------------------------- */
+.addition { display: grid; gap: var(--gout); align-items: center; }
+@media (min-width: 62rem) {
+  .addition { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: calc(var(--gout) * 1.5); }
+}
+.addition__texte > * + * { margin-top: .9rem; }
+.addition .caisson { width: min(100%, 15rem); }
+</style>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "@id": "https://borne-restaurants.fr/menu-board-lumineux-restaurant.html#caisson",
+ "name": "Menu board lumineux 50 × 70 cm pour restaurant",
+ "description": "Caisson lumineux mural pour afficher la carte d'un restaurant. Format d'affiche 50 × 70 cm, dix millimètres d'épaisseur, cadre en alliage d'aluminium et face en verre trempé. Rétroéclairage LED haute luminosité, luminosité réglable à la main, alimentation 100 à 240 volts. Usage intérieur, fixation murale en portrait ou en paysage. Livré monté avec son alimentation et sa visserie ; l'affiche n'est pas fournie.",
+ "category": "Caisson lumineux publicitaire",
+ "brand": {
+  "@type": "Brand",
+  "name": "O’Borne"
+ },
+ "isAccessoryOrSparePartFor": {
+  "@id": "https://borne-restaurants.fr/#borne"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": "54.92",
+  "priceCurrency": "EUR",
+  "valueAddedTaxIncluded": false,
+  "availability": "https://schema.org/InStock",
+  "itemCondition": "https://schema.org/NewCondition",
+  "url": "https://borne-restaurants.fr/menu-board-lumineux-restaurant.html",
+  "priceValidUntil": "2027-12-31",
+  "seller": {
+   "@id": "https://borne-restaurants.fr/#organisation"
+  },
+  "shippingDetails": {
+   "@type": "OfferShippingDetails",
+   "shippingRate": {
+    "@type": "MonetaryAmount",
+    "value": "6.90",
+    "currency": "EUR"
+   },
+   "shippingDestination": {
+    "@type": "DefinedRegion",
+    "addressCountry": "FR"
+   },
+   "deliveryTime": {
+    "@type": "ShippingDeliveryTime",
+    "handlingTime": {
+     "@type": "QuantitativeValue",
+     "minValue": 1,
+     "maxValue": 2,
+     "unitCode": "DAY"
+    },
+    "transitTime": {
+     "@type": "QuantitativeValue",
+     "minValue": 3,
+     "maxValue": 5,
+     "unitCode": "DAY"
+    }
+   }
+  },
+  "hasMerchantReturnPolicy": {
+   "@type": "MerchantReturnPolicy",
+   "applicableCountry": "FR",
+   "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+   "merchantReturnDays": 14,
+   "returnMethod": "https://schema.org/ReturnByMail",
+   "returnFees": "https://schema.org/ReturnShippingFees"
+  }
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Le menu board lumineux peut-il être posé à l'extérieur ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. Ce caisson n'a pas d'indice de protection contre l'eau et son alimentation n'est pas prévue pour l'extérieur. Il est destiné à un usage intérieur, fixé au mur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quel format d'affiche faut-il imprimer ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le format est 50 par 70 centimètres. Un papier rétroéclairé ou un papier photo mat de 200 grammes minimum convient ; une feuille bureautique laisse voir les LED par transparence."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Le caisson lumineux est-il livré avec la borne de commande ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui s'il est commandé en même temps, dans le même envoi, et sa livraison est alors offerte. Commandé seul, le transport coûte 6,90 euros TTC en France métropolitaine."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Peut-on l'accrocher en paysage ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Le cadre se fixe dans les deux sens. En paysage il tient au-dessus d'une vitrine basse, en portrait il prend moins de mur et affiche plus de lignes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Y a-t-il un abonnement pour le menu board ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aucun. Le caisson est payé une fois et il vous appartient. Il n'y a ni logiciel ni connexion : c'est un cadre et des LED."
+   }
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ecranVeille" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#6B4FE0"/>
+      <stop offset=".34" stop-color="#3AA6E8"/>
+      <stop offset=".62" stop-color="#F6E3E8"/>
+      <stop offset=".84" stop-color="#E86A9A"/>
+      <stop offset="1" stop-color="#5B3FC4"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="borne-veille" viewBox="0 0 200 660">
+    <rect x="14" y="6" width="172" height="302" rx="8" fill="#101114"/>
+    <rect x="22" y="14" width="156" height="286" rx="3" fill="url(#ecranVeille)"/>
+    <rect x="92" y="304" width="16" height="322" rx="5" fill="#101114"/>
+    <rect x="34" y="624" width="132" height="14" fill="#101114"/>
+    <ellipse cx="100" cy="624" rx="66" ry="15" fill="#22242A"/>
+    <ellipse cx="100" cy="638" rx="66" ry="15" fill="#101114"/>
+  </symbol>
+
+  <symbol id="borne-commande" viewBox="0 0 200 660">
+    <rect x="14" y="6" width="172" height="302" rx="8" fill="#101114"/>
+    <rect x="22" y="14" width="156" height="286" rx="3" fill="#1B1D23"/>
+    <rect x="32" y="26" width="74" height="9" rx="4" fill="#6E727C"/>
+    <rect x="32" y="46" width="136" height="58" rx="4" fill="#2A2D35"/>
+    <rect x="40" y="56" width="38" height="38" rx="3" fill="#6B4FE0"/>
+    <rect x="86" y="60" width="62" height="8" rx="4" fill="#9AA0AB"/>
+    <rect x="86" y="76" width="34" height="8" rx="4" fill="#5D626D"/>
+    <rect x="32" y="112" width="136" height="58" rx="4" fill="#2A2D35"/>
+    <rect x="40" y="122" width="38" height="38" rx="3" fill="#3AA6E8"/>
+    <rect x="86" y="126" width="52" height="8" rx="4" fill="#9AA0AB"/>
+    <rect x="86" y="142" width="34" height="8" rx="4" fill="#5D626D"/>
+    <rect x="32" y="178" width="136" height="58" rx="4" fill="#2A2D35"/>
+    <rect x="40" y="188" width="38" height="38" rx="3" fill="#E86A9A"/>
+    <rect x="86" y="192" width="58" height="8" rx="4" fill="#9AA0AB"/>
+    <rect x="86" y="208" width="34" height="8" rx="4" fill="#5D626D"/>
+    <rect x="32" y="252" width="136" height="34" rx="5" fill="#3B2BD9"/>
+    <rect x="66" y="264" width="68" height="10" rx="5" fill="#FFFFFF"/>
+    <rect x="92" y="304" width="16" height="322" rx="5" fill="#101114"/>
+    <rect x="34" y="624" width="132" height="14" fill="#101114"/>
+    <ellipse cx="100" cy="624" rx="66" ry="15" fill="#22242A"/>
+    <ellipse cx="100" cy="638" rx="66" ry="15" fill="#101114"/>
+  </symbol>
+
+  <symbol id="borne-profil" viewBox="0 0 200 660">
+    <rect x="86" y="6" width="20" height="302" rx="4" fill="#101114"/>
+    <rect x="80" y="14" width="6" height="286" rx="2" fill="#2A2D35"/>
+    <rect x="104" y="150" width="26" height="34" rx="3" fill="#1B1D23"/>
+    <rect x="112" y="158" width="4" height="4" fill="#4A4E58"/>
+    <rect x="120" y="158" width="4" height="4" fill="#4A4E58"/>
+    <rect x="112" y="170" width="4" height="4" fill="#4A4E58"/>
+    <rect x="120" y="170" width="4" height="4" fill="#4A4E58"/>
+    <rect x="126" y="160" width="16" height="14" rx="3" fill="#101114"/>
+    <rect x="128" y="170" width="16" height="456" rx="5" fill="#101114"/>
+    <rect x="70" y="624" width="132" height="14" fill="#101114"/>
+    <ellipse cx="136" cy="624" rx="66" ry="15" fill="#22242A"/>
+    <ellipse cx="136" cy="638" rx="66" ry="15" fill="#101114"/>
+  </symbol>
+
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5L20 6.5"/>
+  </symbol>
+  <symbol id="i-son" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 9h3.2L12 4.8v14.4L7.2 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/>
+    <g class="ecoute__onde" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M15.6 9.2a4 4 0 0 1 0 5.6"/>
+      <path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/>
+    </g>
+  </symbol>
+  <symbol id="i-son-coupe" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 9h3.2L12 4.8v14.4L7.2 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </g>
+  </symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24">
+    <!-- La borne vue de face, avec le chevron des barquettes découpé dans
+         l'écran : le même motif que la bande de séparation du site. -->
+    <mask id="m-logo">
+      <rect x="0" y="0" width="24" height="24" fill="#fff"/>
+      <path d="M6 7.4 10.2 7.4 6 12.6 Z M11.2 7.4 15.4 7.4 11.2 12.6 Z M16.4 7.4 18 7.4 18 9.4 16.4 12.6 Z"
+            fill="#000"/>
+    </mask>
+    <rect x="6" y="2" width="12" height="15" rx="2.4" fill="currentColor" mask="url(#m-logo)"/>
+    <rect x="11" y="17" width="2" height="4" fill="currentColor"/>
+    <rect x="5" y="20" width="14" height="2.4" rx="1.2" fill="currentColor"/>
+  </symbol>
+</svg>
+<div class="bandeau">
+  <div class="env bandeau__int">
+    <span><em>Sans abonnement</em></span>
+    <span><b>600 € HT</b> la borne, payée une fois</span>
+    <span><b>Livraison offerte</b> en France métropolitaine</span>
+    <span><a href="commander.html">Construire ma borne</a></span>
+  </div>
+</div>
+<header class="tete">
+  <div class="env tete__int">
+    <a class="marque" href="index.html"><svg aria-hidden="true"><use href="#i-logo"/></svg><span><i>O’</i>Borne</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html">La borne</a><a href="demo-borne-de-commande.html">Démonstration</a><a href="blog.html" class="nav__secondaire">Blog</a><a href="guide-borne-de-commande-restaurant.html" class="nav__secondaire">Guide d’achat</a><a href="livraison-et-retours.html" class="nav__secondaire">Livraison</a><a href="contact.html" class="nav__secondaire">Contact</a>
+      <a class="btn btn--petit" href="commander.html">Commander</a>
+    </nav>
+  </div>
+  <i class="chevron-bande" aria-hidden="true"></i>
+</header>
+<section class="sec">
+  <div class="env">
+    <nav class="fil" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> <span>/</span> <b>Menu board lumineux</b></nav>
+    <p class="surtitre">Le complément de la borne</p>
+    <h1>Menu board lumineux pour restaurant</h1>
+    <p class="chapo">Un caisson LED de 50 × 70 cm, dix millimètres d’épaisseur, qui se visse au mur au-dessus du comptoir. Votre carte imprimée reste lisible à cinq mètres, à midi comme le soir.</p>
+
+    <div class="duo mt-2">
+      <div class="caisson-scene">
+        <div class="caisson" role="img" aria-label="Caisson lumineux mural de 50 sur 70 centimètres, cadre aluminium, carte rétroéclairée">
+          <div class="caisson__dalle">
+            <p class="caisson__marque">Votre<br>enseigne<i>Votre ville</i></p>
+            <div class="caisson__lignes">
+              <p class="caisson__l"><span>Smash classique</span><i></i><b>6,90</b></p>
+              <p class="caisson__l"><span>Double smash</span><i></i><b>8,50</b></p>
+              <p class="caisson__l"><span>Tenders × 5</span><i></i><b>5,50</b></p>
+              <p class="caisson__l"><span>Frites maison</span><i></i><b>3,20</b></p>
+              <p class="caisson__l"><span>Boisson 33 cl</span><i></i><b>2,00</b></p>
+            </div>
+            <p class="caisson__pied">Commandez à la borne</p>
+          </div>
+        </div>
+        <span class="caisson-cote caisson-cote--h" aria-hidden="true">70 cm</span>
+        <span class="caisson-cote caisson-cote--l" aria-hidden="true">50 cm</span>
+      </div>
+
+      <div class="achat carte">
+        <p class="surtitre">Caisson lumineux 50 × 70</p>
+        <p class="achat__prix">
+          <span class="montant prix">54,92 €</span>
+          <span class="ttc">HT, l’unité</span>
+        </p>
+        <p class="note" style="margin-top:.2rem">65,90 € TTC · + 6,90 € de livraison · <strong>offerte</strong> avec une borne</p>
+        <a class="btn btn--large" href="contact.html">Le commander avec ma borne</a>
+        <ul class="garanties mt-1" role="list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cadre aluminium, face verre trempé</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Rétroéclairage LED, 5 000 lumens</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Garantie 2 ans, pièces et main-d’œuvre</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Assistance par téléphone au <a data-tel href="tel:+33756939700">07 56 93 97 00</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note mt-1">Représentation dessinée du caisson, aux cotes réelles. Les photographies du produit seront ajoutées dès la réception du premier exemplaire.</p>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="env">
+    <p class="surtitre">Pourquoi les deux</p>
+    <h2 style="font-size:var(--t-xl)">La borne prend la commande, le caisson la fait lire</h2>
+    <div class="prose mt-2">
+      <p>Un client qui entre ne regarde pas un écran de 11 pouces depuis la porte. Il cherche d’abord ce que vous vendez et à quel prix, puis il décide s’il reste. C’est ce premier coup d’œil que le caisson occupe, à hauteur de regard, avec une carte qui ne s’éteint pas et que personne n’a besoin de toucher.</p>
+      <p>La borne prend le relais une fois qu’il a choisi. Les deux ne font pas le même travail : l’une fait entrer, l’autre fait commander. Beaucoup d’établissements achètent la seconde et gardent une ardoise effacée au chiffon pour la première.</p>
+      <h3 style="font-size:var(--t-md)">Ce qu’il remplace</h3>
+      <p>L’affiche scotchée à la vitrine qui gondole au bout de trois semaines, l’ardoise qu’il faut réécrire à chaque changement de prix, et le panneau non éclairé qu’on ne lit plus dès que le jour tombe. Une carte rétroéclairée se lit à la même distance à 12 h 30 et à 21 h.</p>
+      <h3 style="font-size:var(--t-md)">Ses limites, pour être clair</h3>
+      <p>C’est un caisson d’intérieur : il n’est pas étanche et n’a pas sa place sous la pluie ni en façade exposée. Le changement de carte est manuel, vous ouvrez le cadre et vous glissez une nouvelle affiche ; comptez une minute, mais il faut faire imprimer. Et l’éclairage est monochrome blanc, sans variation de couleur ni animation : si vous cherchez un écran qui change tout seul, c’est un autre produit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="env">
+    <p class="surtitre">La fiche</p>
+    <h2 style="font-size:var(--t-xl)">Caractéristiques techniques du caisson</h2>
+    <div class="cadre-defil mt-2">
+      <table class="specs">
+        <tbody>
+          <tr><th scope="row">Format d’affiche</th><td>50 × 70 cm, portrait ou paysage</td></tr>
+          <tr><th scope="row">Épaisseur</th><td>10 mm</td></tr>
+          <tr><th scope="row">Cadre</th><td class="txt">alliage d’aluminium, noir ou argent</td></tr>
+          <tr><th scope="row">Face</th><td class="txt">verre trempé</td></tr>
+          <tr><th scope="row">Éclairage</th><td>LED haute luminosité, 5 000 lumens</td></tr>
+          <tr><th scope="row">Réglage</th><td class="txt">luminosité manuelle</td></tr>
+          <tr><th scope="row">Alimentation</th><td>100 à 240 V, prise standard</td></tr>
+          <tr><th scope="row">Pose</th><td class="txt">fixation murale</td></tr>
+          <tr><th scope="row">Usage</th><td class="txt">intérieur uniquement</td></tr>
+          <tr><th scope="row">Température</th><td>−20 °C à 50 °C</td></tr>
+          <tr><th scope="row">Humidité</th><td>30 à 70 % HR</td></tr>
+          <tr><th scope="row">Poids du colis</th><td>environ 5,5 kg <span class="note">(estimé, à confirmer sur exemplaire)</span></td></tr>
+          <tr><th scope="row">Garantie</th><td>2 ans</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose mt-2">
+      <h3 style="font-size:var(--t-md)">Contenu du colis</h3>
+      <ul role="list" class="liste">
+        <li>Le caisson monté, cadre et face verre</li>
+        <li>Le bloc d’alimentation et le câble secteur</li>
+        <li>La visserie et les chevilles de fixation murale</li>
+      </ul>
+      <p class="note">L’affiche n’est pas fournie : vous faites imprimer la vôtre au format 50 × 70, sur papier photo ou film rétroéclairé. Un imprimeur de quartier le fait pour une dizaine d’euros.</p>
+
+      <h3 style="font-size:var(--t-md)">Pose et entretien</h3>
+      <p>Deux vis dans le mur, le caisson se pose dessus et se branche sur une prise standard. Comptez vingt minutes avec une perceuse. Pour changer l’affiche, le cadre s’ouvre sur ses quatre côtés par clips : pas d’outil, pas de démontage du caisson.</p>
+      <p>Nettoyage au chiffon microfibre sec. Pas de produit à base d’alcool sur le verre, qui attaque la sérigraphie du cadre à la longue.</p>
+
+      <h3 style="font-size:var(--t-md)">Conformité et sécurité</h3>
+      <p>Appareil électrique relié au secteur, destiné à un usage professionnel en intérieur. Ne pas l’installer dans une zone de projection d’eau ni au-dessus d’une source de chaleur directe. L’alimentation doit rester accessible.</p>
+      <p class="note">Fabricant, adresse postale et électronique, référence de lot, déclaration UE de conformité et notice en français : <strong>à compléter avant mise en vente</strong>. Ces informations sont obligatoires sur la fiche produit d’un appareil électrique vendu sous notre marque.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="env">
+    <p class="surtitre">Questions</p>
+    <h2 style="font-size:var(--t-xl)">Ce qu’on nous demande sur le caisson</h2>
+    <div class="mt-2" style="max-width:var(--mesure)">
+      <details><summary>Peut-on le poser dehors&nbsp;?</summary><p class="rep">Non. Il n’a pas d’indice de protection contre l’eau et son alimentation n’est pas prévue pour l’extérieur. Posé en façade sous un auvent, il prend l’humidité et l’alimentation lâche. Pour une devanture exposée, il faut un caisson étanche, que nous ne vendons pas.</p></details>
+      <details><summary>Combien consomme-t-il&nbsp;?</summary><p class="rep">L’ordre de grandeur d’un éclairage LED de cette taille, soit quelques dizaines de watts en continu. Nous donnerons la valeur mesurée dès que nous aurons l’exemplaire en main plutôt qu’un chiffre repris de la fiche fabricant.</p></details>
+      <details><summary>Qui imprime l’affiche&nbsp;?</summary><p class="rep">Vous, chez n’importe quel imprimeur. Le format est 50 × 70 cm. Demandez un papier rétroéclairé ou un papier photo mat de 200 g minimum : une feuille bureautique laisse voir les LED par transparence.</p></details>
+      <details><summary>Est-il livré avec la borne&nbsp;?</summary><p class="rep">Il part dans le même envoi si vous commandez les deux, et la livraison du caisson est alors offerte. Commandé seul, comptez 6,90 € de transport en France métropolitaine.</p></details>
+      <details><summary>Peut-on l’accrocher en paysage&nbsp;?</summary><p class="rep">Oui. Le cadre se fixe dans les deux sens, il suffit de percer en conséquence. En paysage il tient au-dessus d’une vitrine basse, en portrait il prend moins de mur et affiche plus de lignes.</p></details>
+      <details><summary>Y a-t-il un abonnement&nbsp;?</summary><p class="rep">Aucun, comme pour la borne. Vous payez le caisson une fois, il est à vous. Il n’y a ni logiciel ni connexion : c’est un cadre et des LED.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="env rappel carte">
+    <div>
+      <h2 style="font-size:var(--t-lg)">Et la borne&nbsp;?</h2>
+      <p class="note mt-1">Le caisson affiche la carte, la borne prend la commande. 600 € HT, sans abonnement, livraison offerte, garantie 2 ans.</p>
+    </div>
+    <a class="btn" href="index.html">Voir la borne de commande</a>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="env cols">
+    <div>
+      <h2>O’Borne</h2>
+      <p>Bornes de commande tactiles pour la restauration. Vente et assistance depuis Saint-Brieuc.</p>
+    </div>
+    <div>
+      <h2>Le produit</h2>
+      <ul role="list">
+        <li><a href="index.html">La borne à 600 € HT</a></li>
+        <li><a href="menu-board-lumineux-restaurant.html">Menu board lumineux</a></li>
+        <li><a href="demo-borne-de-commande.html">Démonstration jouable</a></li>
+        <li><a href="commander.html">Commander</a></li>
+        <li><a href="guide-borne-de-commande-restaurant.html">Guide d’achat</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Commande</h2>
+      <ul role="list">
+        <li><a href="livraison-et-retours.html">Livraison et retours</a></li>
+        <li><a href="cgv.html">Conditions générales de vente</a></li>
+        <li><a href="contact.html">Nous écrire</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Le site</h2>
+      <ul role="list">
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Données personnelles</a></li>
+        <li><a data-tel href="tel:+33756939700">07 56 93 97 00</a></li>
+        <li><a data-mail href="mailto:infos@borne-restaurants.fr">infos@borne-restaurants.fr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="env pied__bas">
+    <p>© <span data-annee>2026</span> O’Borne. Prix hors taxes, destinés aux professionnels.</p>
+    <p>Paiement par carte sécurisé par Stripe.</p>
+  </div>
+</footer>
+<script>
+/* =========================================================================
+   LE SEUL FICHIER À MODIFIER POUR METTRE LE SITE EN PRODUCTION.
+   Tout le reste du site lit ces valeurs. Ne mettez jamais de clé secrète
+   Stripe ici : ce fichier est téléchargé par le navigateur du visiteur.
+   Une clé secrète commence par sk_ ou rk_. Si vous en voyez une, retirez-la.
+   ========================================================================= */
+
+window.CONFIG = {
+
+  /* ---- Identité ------------------------------------------------------ */
+  marque:    "O’Borne",
+  domaine:   "https://borne-restaurants.fr",         /* sans barre oblique finale */
+  telephone: "+33756939700",
+  telAffiche:"07 56 93 97 00",
+  email:     "infos@borne-restaurants.fr",
+  ville:     "Saint-Brieuc",
+
+  /* ---- Tarifs, en euros hors taxes ----------------------------------- */
+  tva: 0.20,
+  paliers: [                                   /* à partir de N unités, prix unitaire HT */
+    { aPartirDe: 1, prixHT: 600 },
+    { aPartirDe: 2, prixHT: 570 },
+    { aPartirDe: 3, prixHT: 540 }
+  ],
+  options: {
+    miseEnService: { libelle: "Mise en service à distance",  prixHT: 149, parUnite: false },
+    garantie:      { libelle: "Extension de garantie 3 ans", prixHT: 79,  parUnite: true  }
+  },
+  livraisonHT: 0,                              /* 0 = offerte en France métropolitaine */
+
+  /* ---- Paiement ------------------------------------------------------
+     Trois modes possibles. Le mode actif est celui de modePaiement.
+
+     "woocommerce" : la commande part sur une boutique WooCommerce que vous
+               possédez déjà, et c'est elle qui encaisse. Rien à créer chez
+               Stripe, aucune clé à manipuler, aucun PHP à installer ici :
+               la passerelle bancaire, le certificat, les e-mails de
+               confirmation et les factures existent déjà là-bas et ont
+               tourné sur des dizaines de milliers de commandes. Mode
+               fonctionnel, gardé en secours.
+
+               En contrepartie, le panier de la boutique ne connaît qu'un
+               seul article à un seul prix. Les paliers dégressifs et les
+               deux options sont donc retirés du formulaire dans ce mode,
+               et traités par devis. C'est volontaire : il vaut mieux une
+               ligne de panier exacte qu'une remise promise à l'écran et
+               absente au moment de débiter.
+
+     "lien"  : Stripe Payment Links. Aucun serveur, aucune clé. Vous créez
+               trois liens dans le tableau de bord Stripe (un par palier de
+               quantité) et vous collez les URL ci-dessous.
+
+     "php"   : le fichier paiement/creer-session.php crée une session Stripe
+               Checkout avec le total exact calculé par le configurateur.
+               Demande un hébergement qui exécute PHP (o2switch le fait) et
+               une clé secrète placée dans paiement/config.php, jamais ici.
+               C'EST LE MODE ACTIF, et il est réglé en autorisation seule :
+               la carte du client est bloquée, et c'est vous qui déclenchez
+               le débit depuis le tableau de bord Stripe. Voyez
+               capture_manuelle dans paiement/config.php.
+     ------------------------------------------------------------------- */
+  modePaiement: "php",
+
+  /* ---- La boutique qui encaisse (mode "woocommerce") ------------------
+     idProduit est l'identifiant WooCommerce de la fiche borne. Il ne change
+     jamais, même si vous renommez le produit ou son adresse : c'est pour ça
+     qu'on s'appuie dessus plutôt que sur l'URL de la fiche.
+
+     nomAffiche et hote servent à prévenir le client de la redirection, sur
+     la page de commande et dans les conditions de vente. Ne les retirez
+     pas : un acheteur qui atterrit sans prévenir sur un autre nom de
+     domaine au moment de sortir sa carte referme l'onglet.
+     ------------------------------------------------------------------- */
+  boutique: {
+    base:         "https://epicerie-saintbrieuc.fr",
+    pageCommande: "/commander/",
+    idProduit:    7910,
+    nomAffiche:   "Épicerie Saint-Brieuc",
+    hote:         "epicerie-saintbrieuc.fr"
+  },
+
+  liensStripe: {
+    "1": "https://buy.stripe.com/REMPLACER_LIEN_1_BORNE",
+    "2": "https://buy.stripe.com/REMPLACER_LIEN_2_BORNES",
+    "3": "https://buy.stripe.com/REMPLACER_LIEN_3_BORNES_ET_PLUS"
+  },
+
+  cheminPhp: "paiement/creer-session.php",
+
+  /* true : le site annonce au client que sa carte est seulement autorisée et
+     qu'elle sera débitée à la confirmation de commande. Doit rester aligné
+     sur capture_manuelle dans paiement/config.php : si les deux divergent,
+     vous promettez à l'écran l'inverse de ce que fait la banque. */
+  captureManuelle: true,
+
+  /* ---- Récitation du Coran sur la page de commande --------------------
+     Déposez votre fichier dans audio/ et indiquez son nom ci-dessous.
+     Format : MP3 ou M4A. Visez moins de 8 Mo, sinon la page met trop
+     longtemps à se charger sur un téléphone en 4G.
+
+     Le son ne peut pas démarrer tout seul : Chrome, Safari et Firefox
+     l'interdisent tant que le visiteur n'a pas cliqué sur la page. La
+     lecture démarre donc au premier clic, quel qu'il soit.
+
+     Mettez fichier à "" pour retirer complètement le lecteur.
+     ------------------------------------------------------------------- */
+  audio: {
+    fichier: "audio/coran.mp3",
+    titre:   "Récitation du Coran",
+    volume:  0.35,          /* entre 0 et 1 */
+    demarrerSeul: true      /* false : le visiteur doit cliquer sur le bouton */
+  },
+
+  /* ---- Délais annoncés ----------------------------------------------- */
+  delaiExpedition: "4 à 7 jours ouvrés",
+  garantieMois: 24
+};
+
+/* ---------------------------------------------------------------- */
+
+/* =========================================================================
+   O’Borne — comportements du site.
+   Vanilla, sans dépendance. Chaque bloc se désactive tout seul si son
+   markup est absent de la page, ce qui permet de charger ce fichier partout.
+   ========================================================================= */
+(() => {
+  "use strict";
+  const C = window.CONFIG || {};
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const euros = n => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const ttc   = ht => ht * (1 + (C.tva ?? 0.2));
+
+  /** Prix unitaire hors taxes applicable à une quantité, selon les paliers. */
+  const prixUnitaire = (q) => {
+    const p = (C.paliers || []).filter(p => q >= p.aPartirDe).pop();
+    return p ? p.prixHT : 0;
+  };
+
+  const init = () => {
+
+    /* ---- Valeurs de config injectées dans le HTML ---------------------
+       Tout élément portant data-config="chemin.dans.CONFIG" reçoit la
+       valeur correspondante. Évite d'avoir le téléphone en dur dans dix
+       fichiers. */
+    $$("[data-config]").forEach(el => {
+      const v = el.dataset.config.split(".").reduce((o, k) => (o || {})[k], C);
+      if (v === undefined || v === null) return;
+      if (el.tagName === "A" && el.dataset.configHref) el.setAttribute("href", el.dataset.configHref.replace("{v}", v));
+      else el.textContent = v;
+    });
+    $$("[data-tel]").forEach(a => { a.href = "tel:" + (C.telephone || ""); if (!a.textContent.trim()) a.textContent = C.telAffiche || ""; });
+    $$("[data-mail]").forEach(a => { a.href = "mailto:" + (C.email || ""); if (!a.textContent.trim()) a.textContent = C.email || ""; });
+    $$("[data-annee]").forEach(el => { el.textContent = new Date().getFullYear(); });
+
+    /* ---- Prix affichés un peu partout --------------------------------- */
+    $$("[data-prix-ht]").forEach(el => { el.textContent = euros(prixUnitaire(+el.dataset.prixHt || 1)) + " HT"; });
+    $$("[data-prix-ttc]").forEach(el => { el.textContent = euros(ttc(prixUnitaire(+el.dataset.prixTtc || 1))) + " TTC"; });
+
+    /* ---- Lien courant dans la navigation ------------------------------ */
+    const ici = location.pathname.split("/").pop() || "index.html";
+    $$(".nav a, .pied a").forEach(a => {
+      const href = a.getAttribute("href");
+      if (href && href.split("/").pop() === ici && !href.startsWith("#")) a.setAttribute("aria-current", "page");
+    });
+
+    /* ---- Configurateur ------------------------------------------------ */
+    const form = $("#configurateur");
+    if (form) {
+      const sortieQte = $("#qte-valeur", form);
+      const lignes    = $("#recap-lignes");
+      const totalHT   = $("#recap-total-ht");
+      const totalTTC  = $("#recap-total-ttc");
+      const bouton    = $("#aller-au-paiement");
+      const barrePrix = $("#barre-prix");
+      const scene     = $("#scene-bornes");
+      let quantite = 1;
+
+      const etat = () => ({
+        quantite,
+        miseEnService: $("#opt-mise-en-service")?.checked || false,
+        garantie:      $("#opt-garantie")?.checked || false
+      });
+
+      const detail = () => {
+        const e = etat();
+        const pu = prixUnitaire(e.quantite);
+        const l = [{ libelle: `Borne tactile sur pied × ${e.quantite}`, montant: pu * e.quantite, detail: euros(pu) + " l’unité" }];
+        if (e.miseEnService) l.push({ libelle: C.options.miseEnService.libelle, montant: C.options.miseEnService.prixHT });
+        if (e.garantie)      l.push({ libelle: C.options.garantie.libelle + ` × ${e.quantite}`, montant: C.options.garantie.prixHT * e.quantite });
+        l.push({ libelle: "Livraison en France métropolitaine", montant: C.livraisonHT || 0, gratuit: !C.livraisonHT });
+        return l;
+      };
+
+      const dessinerScene = () => {
+        if (!scene) return;
+        const bornes = $$(".borne", scene);
+        const visibles = Math.min(quantite, bornes.length);
+        bornes.forEach((b, i) => {
+          /* hidden est une propriété de HTMLElement, pas de SVGElement :
+             sur un <svg> il faut passer par l'attribut, sinon on ne fait
+             qu'ajouter une propriété inerte à l'objet. */
+          const cache = b.hasAttribute("hidden");
+          const doitVoir = i < visibles;
+          if (doitVoir && cache) {
+            b.removeAttribute("hidden");
+            b.dataset.entrant = "1";
+            setTimeout(() => delete b.dataset.entrant, 320);
+          } else if (!doitVoir && !cache) {
+            b.setAttribute("hidden", "");
+          }
+        });
+        const surplus = $("#scene-surplus");
+        if (surplus) {
+          const reste = quantite - bornes.length;
+          surplus.hidden = reste <= 0;
+          if (reste > 0) surplus.textContent = "+ " + reste + " autre" + (reste > 1 ? "s" : "");
+        }
+      };
+
+      const rendre = () => {
+        const l = detail();
+        const ht = l.reduce((s, x) => s + x.montant, 0);
+        if (sortieQte) sortieQte.textContent = quantite;
+        if (lignes) {
+          lignes.innerHTML = "";
+          l.forEach(x => {
+            const d = document.createElement("div");
+            const g = document.createElement("span");
+            g.textContent = x.libelle;
+            if (x.detail) { const s = document.createElement("span"); s.className = "note"; s.textContent = " " + x.detail; g.append(s); }
+            const p = document.createElement("span");
+            p.className = "prix";
+            p.textContent = x.gratuit ? "Offerte" : euros(x.montant);
+            d.append(g, p);
+            lignes.append(d);
+          });
+        }
+        const cgv = $("#accepte-cgv");
+        if (bouton) bouton.disabled = cgv ? !cgv.checked : false;
+        if (totalHT)  totalHT.textContent  = euros(ht);
+        if (totalTTC) totalTTC.textContent = euros(ttc(ht));
+        if (barrePrix) barrePrix.textContent = euros(ttc(ht)) + " TTC";
+        dessinerScene();
+      };
+
+      /* ---- Adaptation au mode boutique ------------------------------
+         Le panier WooCommerce ne porte qu'un article à un prix fixe. Tant
+         qu'il encaisse, le formulaire ne doit donc afficher ni palier
+         dégressif ni option payante : ce qui est à l'écran est ce qui sera
+         débité, sans exception à expliquer après coup. */
+      if (C.modePaiement === "woocommerce") {
+        C.paliers = [{ aPartirDe: 1, prixHT: (C.paliers && C.paliers[0] ? C.paliers[0].prixHT : 600) }];
+        C.options = {};
+        const champsOpt = $("#opt-mise-en-service")?.closest("fieldset");
+        if (champsOpt) champsOpt.hidden = true;
+        const noteB = $("#note-paiement");
+        const bq = C.boutique || {};
+        if (noteB && bq.nomAffiche && bq.hote) {
+          noteB.innerHTML = "Le paiement est encaiss\u00e9 par notre boutique <strong>" + bq.nomAffiche +
+            "</strong>\u00a0: en validant, vous passez sur <strong>" + bq.hote +
+            "</strong>, qui porte la passerelle bancaire du groupe et \u00e9met la facture. M\u00eame vendeur, page de paiement d\u00e9j\u00e0 rod\u00e9e.";
+        }
+        const noteQte = $("#qte-valeur")?.closest("fieldset")?.querySelector(".note");
+        if (noteQte) noteQte.textContent = "600 \u20ac HT l\u2019unit\u00e9, livraison offerte. \u00c0 partir de deux bornes, appelez-nous : la remise se fait sur devis.";
+      }
+
+      $$("[data-qte]", form).forEach(b => b.addEventListener("click", () => {
+        quantite = Math.min(20, Math.max(1, quantite + (+b.dataset.qte)));
+        rendre();
+      }));
+      $$("input[type=checkbox]", form).forEach(i => i.addEventListener("change", rendre));
+      $("#accepte-cgv")?.addEventListener("change", rendre);
+
+      /* ---- Départ vers Stripe ---------------------------------------- */
+      if (bouton) bouton.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        const e = etat();
+        const email = $("#client-email")?.value.trim() || "";
+        const ref   = $("#client-etablissement")?.value.trim() || "";
+        /* La configuration de borne voyage avec la commande : elle reste en
+           local pour survivre à l'aller-retour vers Stripe, et part au
+           serveur quand il y en a un. */
+        try {
+          const cfg = typeof window.CONFIG_BORNE === "function" ? window.CONFIG_BORNE() : null;
+          if (cfg) localStorage.setItem("borne-commande-en-cours", JSON.stringify({ quand: Date.now(), etab: ref, email, config: cfg }));
+        } catch (err) { /* mode privé : la configuration sera redemandée par e-mail */ }
+
+        /* Mode boutique : la commande rejoint le panier d'une boutique
+           WooCommerce qui porte déjà sa passerelle bancaire. On ne transmet
+           que la référence du produit et la quantité ; le reste, adresse et
+           coordonnées, est demandé là-bas. */
+        if (C.modePaiement === "woocommerce") {
+          const b = C.boutique || {};
+          if (!b.base || !b.idProduit) {
+            const zone = $("#erreur-paiement");
+            if (zone) {
+              zone.hidden = false;
+              zone.textContent = "La boutique de paiement n\u2019est pas configur\u00e9e. Renseignez boutique dans assets/config.js, ou passez commande au " + (C.telAffiche || "") + ".";
+            }
+            return;
+          }
+          const u = new URL(b.pageCommande || "/panier/", b.base);
+          u.searchParams.set("add-to-cart", String(b.idProduit));
+          u.searchParams.set("quantity", String(e.quantite));
+          bouton.disabled = true;
+          bouton.textContent = "Ouverture du paiement\u2026";
+          location.href = u.toString();
+          return;
+        }
+
+        if (C.modePaiement === "php") {
+          bouton.disabled = true;
+          bouton.textContent = "Ouverture du paiement…";
+          try {
+            const r = await fetch(C.cheminPhp, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ...e, email, reference: ref })
+            });
+            const data = await r.json();
+            if (!r.ok || !data.url) throw new Error(data.erreur || "réponse inattendue du serveur");
+            location.href = data.url;
+            return;
+          } catch (err) {
+            bouton.disabled = false;
+            bouton.textContent = C.captureManuelle === false ? "Payer par carte" : "Autoriser le paiement";
+            const zone = $("#erreur-paiement");
+            if (zone) {
+              zone.hidden = false;
+              zone.textContent = "Le paiement n’a pas pu s’ouvrir (" + err.message + "). Appelez le " +
+                (C.telAffiche || "") + " ou écrivez à " + (C.email || "") + ", la commande sera prise à la main.";
+            }
+            return;
+          }
+        }
+
+        /* Mode Payment Links : un lien par palier de quantité. */
+        const cle = e.quantite >= 3 ? "3" : String(e.quantite);
+        const base = (C.liensStripe || {})[cle] || "";
+        if (!base || base.includes("REMPLACER")) {
+          const zone = $("#erreur-paiement");
+          if (zone) {
+            zone.hidden = false;
+            zone.textContent = "Le lien de paiement n’est pas encore configuré. Renseignez liensStripe dans assets/config.js, ou passez commande au " + (C.telAffiche || "") + ".";
+          }
+          return;
+        }
+        const u = new URL(base);
+        if (email) u.searchParams.set("prefilled_email", email);
+        if (ref)   u.searchParams.set("client_reference_id", ref.replace(/[^\w\-]+/g, "-").slice(0, 190));
+        location.href = u.toString();
+      });
+
+      rendre();
+    }
+
+    /* ---- Formulaires sans serveur : ouverture de la messagerie -------- */
+    $$("form[data-mailto]").forEach(f => {
+      f.addEventListener("submit", ev => {
+        ev.preventDefault();
+        const d = new FormData(f);
+        const corps = [...d.entries()].map(([k, v]) => k + " : " + v).join("\n");
+        location.href = "mailto:" + (C.email || "") +
+          "?subject=" + encodeURIComponent(f.dataset.mailto) +
+          "&body=" + encodeURIComponent(corps);
+        const secours = $(".secours", f);
+        if (secours) {
+          secours.hidden = false;
+          secours.innerHTML = "Si votre messagerie ne s’ouvre pas, appelez le <a href=\"tel:" + (C.telephone || "") +
+            "\">" + (C.telAffiche || "") + "</a> ou écrivez à <a href=\"mailto:" + (C.email || "") + "\">" + (C.email || "") + "</a>.";
+        }
+      });
+    });
+
+    /* ---- Vidéo de présentation ----
+       L'affiche sert de bouton : la vidéo ne se télécharge qu'au clic. */
+    const film = $("#film"), filmPlay = $("#film-play");
+    if (film && filmPlay) {
+      filmPlay.addEventListener("click", () => {
+        filmPlay.hidden = true;
+        film.setAttribute("preload", "auto");
+        film.play().catch(() => { filmPlay.hidden = false; });
+      });
+      film.addEventListener("pause", () => { if (film.currentTime === 0) filmPlay.hidden = false; });
+    }
+
+    /* ---- Révélation au défilement --------------------------------------
+       Un seul effet sur tout le site. Sans IntersectionObserver ou avec
+       prefers-reduced-motion, tout s'affiche immédiatement : la classe js
+       est retirée et le CSS reprend son état neutre. */
+    const aReveler = $$("[data-reveal]");
+    if (aReveler.length) {
+      const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduit || !("IntersectionObserver" in window)) {
+        document.documentElement.classList.remove("js");
+      } else {
+        const io = new IntersectionObserver((entrees) => {
+          entrees.forEach(e => {
+            if (e.isIntersecting) { e.target.dataset.vu = "1"; io.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+        aReveler.forEach(el => io.observe(el));
+        /* Filet : si quelque chose empeche l'observateur de se declencher,
+           tout redevient visible au bout de deux secondes. */
+        setTimeout(function () { aReveler.forEach(function (el) { el.dataset.vu = "1"; }); }, 2000);
+      }
+    }
+
+    /* ---- Récitation du Coran ------------------------------------------
+       Les navigateurs refusent de lancer un son tant que le visiteur n'a
+       pas interagi avec la page : play() renvoie une promesse rejetée.
+       On tente quand même, et si c'est refusé on réessaie au premier clic
+       ou à la première touche. Le bouton reste là dans tous les cas, parce
+       qu'un son qui dure doit pouvoir être coupé (WCAG 1.4.2). */
+    const ecoute = $("#ecoute");
+    if (ecoute && C.audio && C.audio.fichier) {
+      const son    = $("#ecoute-audio");
+      const bouton = $("#ecoute-btn");
+      const CLE    = "coran-coupe";
+
+      let coupeParChoix = false;
+      try { coupeParChoix = localStorage.getItem(CLE) === "1"; } catch (e) { /* navigation privée */ }
+
+      son.src = C.audio.fichier;
+      son.loop = true;
+      son.volume = typeof C.audio.volume === "number" ? C.audio.volume : 0.35;
+
+      /* Fichier absent ou format refusé : on retire le lecteur au lieu
+         de laisser un bouton qui ne produit rien. */
+      son.addEventListener("error", () => { ecoute.hidden = true; }, { once: true });
+      ecoute.hidden = false;
+
+      const afficher = (joue) => {
+        ecoute.dataset.actif = joue ? "1" : "0";
+        bouton.setAttribute("aria-pressed", joue ? "true" : "false");
+        bouton.setAttribute("aria-label", joue ? "Couper la récitation" : "Écouter la récitation");
+        $("#ecoute-icone").setAttribute("href", joue ? "#i-son" : "#i-son-coupe");
+      };
+
+      let enAttenteDeClic = false;
+      const armerPremierGeste = () => {
+        if (enAttenteDeClic) return;
+        enAttenteDeClic = true;
+        const demarrer = () => {
+          enAttenteDeClic = false;
+          ["pointerdown", "keydown", "touchstart"].forEach(e => document.removeEventListener(e, demarrer));
+          son.play().then(() => afficher(true)).catch(() => afficher(false));
+        };
+        ["pointerdown", "keydown", "touchstart"].forEach(e =>
+          document.addEventListener(e, demarrer, { once: true, passive: true }));
+      };
+
+      son.addEventListener("play", () => afficher(true));
+      son.addEventListener("pause", () => afficher(false));
+      afficher(false);
+
+      if (C.audio.demarrerSeul !== false && !coupeParChoix) {
+        son.play().then(() => afficher(true)).catch(armerPremierGeste);
+      }
+
+      bouton.addEventListener("click", () => {
+        if (son.paused) {
+          son.play().catch(() => afficher(false));
+          try { localStorage.removeItem(CLE); } catch (e) { /* ignoré */ }
+        } else {
+          son.pause();
+          try { localStorage.setItem(CLE, "1"); } catch (e) { /* ignoré */ }
+        }
+      });
+    }
+
+    /* ---- Page de confirmation : rappel de la référence Stripe --------- */
+    const ref = $("#ref-commande");
+    if (ref) {
+      const id = new URLSearchParams(location.search).get("session_id");
+      if (id) { ref.hidden = false; $("#ref-valeur").textContent = id; }
+    }
+  };
+
+  document.readyState === "loading"
+    ? document.addEventListener("DOMContentLoaded", init, { once: true })
+    : init();
+})();
+</script>
+
+</body>
+</html>

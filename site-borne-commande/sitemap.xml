@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://borne-restaurants.fr/menu-board-lumineux-restaurant.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://borne-restaurants.fr/contact.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>

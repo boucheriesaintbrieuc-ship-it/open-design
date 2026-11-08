@@ -1,0 +1,128 @@
+/* =========================================================================
+   LE CAISSON LUMINEUX — illustration
+
+   Pas de photographie. Les visuels du fournisseur portent sa marque et sa
+   mise en scène : les publier sous O'Borne serait au mieux trompeur sur
+   l'origine, au pire de la contrefaçon. Tant que le caisson n'a pas été
+   photographié en vrai, la page montre une représentation dessinée en CSS,
+   annoncée comme telle sous l'image.
+
+   Ce qu'elle montre est exact : un cadre aluminium de dix millimètres, une
+   face verre, un rétroéclairage LED homogène, format 50 par 70 en portrait.
+   ========================================================================= */
+
+.caisson-scene {
+  position: relative;
+  display: grid; place-items: center;
+  padding: clamp(2rem, 1rem + 5vw, 4rem) var(--gout);
+  border-radius: var(--r);
+  background:
+    radial-gradient(58% 44% at 50% 30%, rgb(242 144 27 / .14), transparent 70%),
+    radial-gradient(60% 46% at 50% 100%, rgb(108 75 184 / .26), transparent 72%),
+    var(--encre);
+  border: 1px solid var(--trait);
+  overflow: hidden;
+}
+
+/* Le mur, suggéré par une lumière rasante : sans lui le caisson flotte. */
+.caisson-scene::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgb(255 255 255 / .04), transparent 46%);
+  pointer-events: none;
+}
+
+.caisson {
+  position: relative;
+  width: min(100%, 19rem);
+  aspect-ratio: 50 / 70;                 /* le format réel, 50 par 70 cm */
+  padding: 9px;                          /* le cadre, dix millimètres */
+  border-radius: 4px;
+  background: linear-gradient(145deg, #E9E5EE, #B8B2C4 52%, #8F8899);
+  box-shadow:
+    0 40px 70px -28px rgb(0 0 0 / .85),
+    0 0 0 1px rgb(255 255 255 / .1),
+    0 0 90px -10px rgb(242 144 27 / .3);
+}
+
+/* La dalle : le rétroéclairage est un dégradé large, pas un spot. Un
+   caisson LED correct n'a pas de point chaud au centre. */
+.caisson__dalle {
+  position: relative; height: 100%;
+  display: grid; align-content: space-between;
+  padding: 7% 8%;
+  /* La couleur de fond est declaree sous les degrades : un navigateur qui
+     ne rend pas le degrade garde un panneau creme, pas un trou transparent
+     sur lequel le texte sombre deviendrait illisible. */
+  background-color: #FFEFD8;
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / .1), transparent 70%),
+    linear-gradient(170deg, #FFF7EC, #FFEFD8 58%, #FFE4BE);
+  color: #1A1016;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), inset 0 2px 14px rgb(0 0 0 / .08);
+}
+
+.caisson__marque {
+  font-family: var(--f-titre); font-weight: 800; text-transform: uppercase;
+  letter-spacing: -.03em; line-height: .92; font-size: clamp(1.3rem, 7cqw, 1.9rem);
+}
+.caisson__marque i {
+  display: block; font-style: normal;
+  font-size: .36em; letter-spacing: .36em; color: #9A4A06;
+}
+
+.caisson__lignes { display: grid; gap: .5rem; text-align: left; }
+.caisson__l {
+  display: flex; align-items: baseline; gap: .5rem;
+  font-family: var(--f-etiq); text-transform: uppercase;
+  font-size: clamp(.62rem, 3.1cqw, .76rem); font-weight: 700; letter-spacing: .04em;
+}
+.caisson__l span:first-child { flex: none; }
+/* Les points de conduite : le trait qui relie le plat à son prix sur une
+   vraie carte. Un simple espacement ne guide pas l'oeil sur dix lignes. */
+.caisson__l i {
+  flex: 1; height: 0; border-bottom: 1px dotted rgb(26 16 22 / .38);
+  transform: translateY(-.18em);
+}
+.caisson__l b { flex: none; font-variant-numeric: tabular-nums; color: #9A4A06; }   /* 5,5:1 sur le papier */
+
+.caisson__pied {
+  font-family: var(--f-etiq); text-transform: uppercase;
+  letter-spacing: .18em; font-size: clamp(.55rem, 2.6cqw, .66rem);
+  font-weight: 700; color: #6E5F4C;   /* 5,4:1 */
+}
+
+/* La cote, posée le long du cadre : c'est la question que se pose un
+   restaurateur devant un mur, pas un détail décoratif. */
+/* Les cotes : un trait fin, pas une barre. Le pseudo-element doit garder
+   une epaisseur d'un pixel sur son axe, sinon flex l'etire et on obtient
+   deux pavés sombres à côté du caisson au lieu d'une ligne de cote. */
+.caisson-cote {
+  position: absolute; display: flex; align-items: center; gap: .45rem;
+  font-family: var(--f-data); font-size: var(--t-xs); color: var(--gris-clair);
+  white-space: nowrap; pointer-events: none;
+}
+.caisson-cote::before,
+.caisson-cote::after { content: ""; background: var(--trait-f); }
+.caisson-cote--l::before,
+.caisson-cote--l::after { flex: 1; height: 1px; min-width: 18px; }
+.caisson-cote--h {
+  right: clamp(.6rem, 3vw, 2.2rem); top: 50%;
+  flex-direction: column; transform: translateY(-50%);
+}
+.caisson-cote--h::before,
+.caisson-cote--h::after { width: 1px; height: clamp(1.4rem, 5vw, 3rem); }
+.caisson-cote--l {
+  left: 50%; bottom: clamp(.5rem, 2.4vw, 1.2rem);
+  transform: translateX(-50%); width: min(100%, 19rem);
+}
+
+@media (max-width: 34rem) { .caisson-cote--h { display: none; } }
+
+/* ---- Le bloc d'accueil ------------------------------------------------- */
+.addition { display: grid; gap: var(--gout); align-items: center; }
+@media (min-width: 62rem) {
+  .addition { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: calc(var(--gout) * 1.5); }
+}
+.addition__texte > * + * { margin-top: .9rem; }
+.addition .caisson { width: min(100%, 15rem); }
