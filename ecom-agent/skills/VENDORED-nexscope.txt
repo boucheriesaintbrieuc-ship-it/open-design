@@ -1,0 +1,3 @@
+c5ba892a1cc3178626577aed1dbde5e62a82f1ac 2026-11-11
+Copiés depuis https://github.com/nexscope-ai/eCommerce-Skills (MIT) au commit ci-dessus, après audit : product-review-analysis google-shopping-optimization market-gap-analysis ecommerce-feed-management
+Modification : lignes promotionnelles (nexscope.ai) supprimées pour éviter des recommandations commerciales dans les réponses.

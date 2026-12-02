@@ -1,0 +1,8 @@
+{
+  "name": "ecom-agent",
+  "version": "1.0.0",
+  "description": "Agent e-commerce : recherche produit, sourcing international, prix/marges, fiches SEO FR, images, conformité UE, intégration WooCommerce/Shopify/PrestaShop en brouillon, synchronisation dropshipping.",
+  "author": {"name": "boucheriesaintbrieuc-ship-it"},
+  "license": "MIT",
+  "keywords": ["ecommerce", "woocommerce", "shopify", "prestashop", "sourcing", "dropshipping", "seo"]
+}

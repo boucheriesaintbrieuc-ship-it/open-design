@@ -1,0 +1,26 @@
+{
+  "_doc": "Serveurs MCP installés au niveau utilisateur par install.sh. 'requires' = variables d'environnement nécessaires ; le serveur n'est ajouté que si elles sont définies. Les secrets restent dans l'environnement (${VAR}), jamais en clair ici.",
+  "servers": {
+    "playwright":  {"requires": [], "config": {"command": "npx", "args": ["-y", "@playwright/mcp@0.0.86", "--headless"]}, "why": "navigation, pages JS, captures de contrôle du rendu (gratuit, Microsoft)"},
+    "fetch":       {"requires": [], "config": {"command": "uvx", "args": ["mcp-server-fetch"]}, "why": "lecture de pages en markdown (gratuit, serveur de référence MCP)"},
+    "tavily":      {"requires": ["TAVILY_API_KEY"], "config": {"command": "npx", "args": ["-y", "tavily-mcp@0.2.22"], "env": {"TAVILY_API_KEY": "${TAVILY_API_KEY}"}}, "why": "recherche web principale (offre gratuite ~1000 req/mois)"},
+    "firecrawl":   {"requires": ["FIRECRAWL_API_KEY"], "config": {"command": "npx", "args": ["-y", "firecrawl-mcp@3.42.0"], "env": {"FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"}}, "why": "extraction/crawl de catalogues (offre gratuite limitée)"},
+    "exa":         {"requires": ["EXA_API_KEY"], "config": {"command": "npx", "args": ["-y", "exa-mcp-server@3.5.1"], "env": {"EXA_API_KEY": "${EXA_API_KEY}"}}, "why": "recherche sémantique (optionnel, redondant avec Tavily)"},
+    "brave-search":{"requires": ["BRAVE_API_KEY"], "config": {"command": "npx", "args": ["-y", "@brave/brave-search-mcp-server@2.2.0"], "env": {"BRAVE_API_KEY": "${BRAVE_API_KEY}"}}, "why": "index indépendant (optionnel)"},
+    "apify":       {"requires": ["APIFY_TOKEN"], "config": {"command": "npx", "args": ["-y", "@apify/actors-mcp-server@0.23.1"], "env": {"APIFY_TOKEN": "${APIFY_TOKEN}"}}, "why": "acteurs marketplaces (Amazon, AliExpress, Temu…) sous les CGU d'Apify ; payant à l'usage au-delà du crédit gratuit"},
+    "brightdata":  {"requires": ["BRIGHTDATA_API_TOKEN"], "config": {"command": "npx", "args": ["-y", "@brightdata/mcp@4.12.0"], "env": {"API_TOKEN": "${BRIGHTDATA_API_TOKEN}"}}, "why": "données web sous licence (payant) ; ne pas activer avec Apify sans besoin"},
+    "dataforseo":  {"requires": ["DATAFORSEO_USERNAME", "DATAFORSEO_PASSWORD"], "config": {"command": "npx", "args": ["-y", "dataforseo-mcp-server@3.1.4"], "env": {"DATAFORSEO_USERNAME": "${DATAFORSEO_USERNAME}", "DATAFORSEO_PASSWORD": "${DATAFORSEO_PASSWORD}"}}, "why": "volumes de mots-clés, SERP, Google Shopping (paiement à l'usage, le moins cher pour le SEO)"},
+    "cloudinary":  {"requires": ["CLOUDINARY_URL"], "config": {"command": "npx", "args": ["-y", "@cloudinary/asset-management-mcp@0.11.9"], "env": {"CLOUDINARY_URL": "${CLOUDINARY_URL}"}}, "why": "CDN/transformations d'images (optionnel ; ecomkit couvre le traitement local)"},
+    "browserbase": {"requires": ["BROWSERBASE_API_KEY", "BROWSERBASE_PROJECT_ID"], "config": {"command": "npx", "args": ["-y", "@browserbasehq/mcp-server-browserbase@2.4.3"], "env": {"BROWSERBASE_API_KEY": "${BROWSERBASE_API_KEY}", "BROWSERBASE_PROJECT_ID": "${BROWSERBASE_PROJECT_ID}"}}, "why": "navigateur cloud (payant) ; redondant avec Playwright local"}
+  },
+  "not_installed_on_purpose": {
+    "filesystem": "intégré à Claude Code (Read/Write/Edit)",
+    "github": "gh CLI + connecteur claude.ai déjà présents",
+    "chrome-devtools": "redondant avec Playwright",
+    "postgres/mysql": "les boutiques s'administrent par API ; accès SQL direct = risque d'intégrité, à n'ajouter que pour un besoin précis",
+    "woocommerce/wordpress/shopify/google-drive/google-sheets/sendcloud/tinyfish/higgsfield/ahrefs/similarweb": "déjà fournis comme connecteurs claude.ai (voir rapport)",
+    "semrush/ahrefs-api": "abonnements payants ; Ahrefs existe en connecteur claude.ai (à autoriser)",
+    "google-merchant-center/search-console/analytics": "pas de serveur MCP officiel maintenu ; GSC/GA4 accessibles via Easy MCP AI sur O'Market ; Merchant API via compte de service (voir ACCES-MANQUANTS)",
+    "prestashop": "aucun MCP maintenu : connecteur ecomkit (webservice officiel)"
+  }
+}

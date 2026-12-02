@@ -1,0 +1,62 @@
+{
+ "name": "Théière marocaine inox 1 L avec filtre intégré",
+ "slug": "theiere-marocaine-inox-1-l",
+ "sku": "BZ-THE-INOX-1L",
+ "brand": "Exemple",
+ "primary_keyword": "théière marocaine inox",
+ "secondary_keywords": [
+  "théière marocaine 1 litre",
+  "théière thé à la menthe"
+ ],
+ "seo_title": "Théière marocaine inox 1 L avec filtre | O'Market",
+ "meta_description": "Théière marocaine en inox de 1 litre avec filtre au bec, compatible gaz et plaque électrique. Retrait gratuit à Saint-Brieuc ou livraison en France.",
+ "short_description": "Théière en inox 1 L, bec courbé avec filtre, pour 6 à 7 verres.",
+ "long_description_html": "<h2>Une théière pour le thé à la menthe</h2><p>texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte texte</p><h3>Contenance</h3><p>1 litre.</p>",
+ "category_path": [
+  "Bazar Oriental",
+  "Théière Marocaine"
+ ],
+ "price": {
+  "regular_ttc": 24.9
+ },
+ "stock": {
+  "in_stock": true
+ },
+ "images": [
+  {
+   "url": "https://example.com/theiere-marocaine-inox-1.webp",
+   "alt": "Théière marocaine inox 1 L vue de face",
+   "rights": {
+    "source": "photo fournisseur",
+    "license": "autorisation écrite revendeur",
+    "verified": true
+   }
+  }
+ ],
+ "compliance": {
+  "family": "general",
+  "fabricant_nom": "X",
+  "fabricant_adresse": "Y",
+  "fabricant_contact": "z@x",
+  "identifiant_produit": "BZ-THE-INOX-1L",
+  "avertissements_securite": "Poignée chaude, utiliser une manique."
+ },
+ "specs": {
+  "Matière": "Inox",
+  "Contenance": "1 L"
+ },
+ "supplier": {
+  "name": "Grossiste test",
+  "url": "https://fournisseur.example/theiere-1l",
+  "purchase_ht": 8.5,
+  "shipping": 1.2
+ },
+ "sources": [
+  "https://fournisseur.example/theiere-1l"
+ ],
+ "shipping": {
+  "weight_kg": 0.6,
+  "cost_fr": 6.9
+ },
+ "return_policy_days": 14
+}
